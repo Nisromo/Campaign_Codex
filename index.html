@@ -42,6 +42,85 @@ var(--parchment);color:var(--ink);font-family:'IBM Plex Sans', sans-serif;-webki
   color:var(--bx-ink);font-family:'Crimson Pro',Georgia,serif;font-size:16px;line-height:1.35;
   width:min(1180px, calc(100vw - 28px));margin-left:calc(50% - min(590px, calc(50vw - 14px)));
 }
+/* ---------- Create a creature (v513) ---------- */
+body.bx-bld-lock{overflow:hidden}
+#bx-root .bx-create-btn{border-color:var(--bx-accent);color:var(--bx-accent);font-weight:600}
+#bx-root .bx-srd-badge.bx-hb-badge{background:var(--bx-tier4);color:#1d1408;border-color:transparent;font-weight:700}
+#bx-root .bx-hb-actions{margin-top:-4px}
+#bx-root .bx-del-btn[data-armed="1"]{border-color:#c0392b;color:#c0392b;font-weight:600}
+#bx-root .bx-import{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 12px;margin:0 0 12px;border:1px dashed var(--bx-accent);border-radius:9px;font-size:.92rem}
+#bx-root .bx-bld-overlay{position:fixed;inset:0;z-index:950;background:rgba(0,0,0,.5);display:flex;justify-content:center}
+#bx-root .bx-bld-overlay[hidden]{display:none}
+#bx-root .bx-bld{width:min(1240px,100%);height:100%;display:flex;flex-direction:column;background:var(--bx-bg);border-left:1px solid var(--bx-line);border-right:1px solid var(--bx-line);
+  padding-top:env(safe-area-inset-top,0px)}
+#bx-root .bx-bld-head{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--bx-line);background:var(--bx-bg-raised)}
+#bx-root .bx-bld-head h2{margin:0;font-size:1.25rem;color:var(--bx-accent);flex:1}
+#bx-root .bx-bld-tabs{display:none;gap:6px}
+#bx-root .bx-bld-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+#bx-root .bx-bld-form{overflow-y:auto;padding:6px 18px 40px;overscroll-behavior:contain}
+#bx-root .bx-bld-preview{overflow-y:auto;padding:16px 20px 40px;border-left:1px solid var(--bx-line);background:var(--bx-bg-raised);overscroll-behavior:contain}
+#bx-root .bx-bld-pv-name{margin:0 0 4px;font-size:1.35rem;color:var(--bx-accent)}
+#bx-root .bx-bld-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bx-line);background:var(--bx-bg-raised)}
+#bx-root .bx-bld-save{background:var(--bx-accent);color:var(--bx-accent-ink);border:1px solid var(--bx-accent);border-radius:8px;padding:9px 18px;font-weight:700;font-size:.95rem;cursor:pointer;width:auto}
+#bx-root .bx-bld-save[disabled]{opacity:.6;cursor:wait}
+#bx-root .bx-bld-msg{font-size:.9rem;color:var(--bx-accent);flex:1;min-width:160px}
+#bx-root .bx-bld-where{font-size:.8rem;color:var(--bx-ink-dim)}
+#bx-root .bx-bld-sec{padding:14px 0 16px;border-bottom:1px solid var(--bx-line)}
+#bx-root .bx-bld-sec h3{margin:0 0 10px;font-size:1rem;color:var(--bx-accent)}
+#bx-root .bx-bld-nested{margin-top:10px;padding-left:12px;border-left:2px solid var(--bx-line)}
+#bx-root .bx-bld-nested h3{font-size:.9rem}
+#bx-root .bx-bld-hint{margin:0 0 10px;font-size:.85rem;color:var(--bx-ink-dim);font-style:italic}
+#bx-root .bx-bld-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 12px;margin-bottom:8px}
+#bx-root .bx-bld-fld{display:flex;flex-direction:column;gap:3px;font-size:.82rem;color:var(--bx-ink-dim);min-width:0}
+#bx-root .bx-bld-fld.bx-bld-wide{grid-column:1/-1}
+#bx-root .bx-bld-fld small{font-size:.75rem;font-style:italic}
+#bx-root .bx-bld input[type=text],#bx-root .bx-bld input[type=number],#bx-root .bx-bld input:not([type]),#bx-root .bx-bld select,#bx-root .bx-bld textarea{
+  width:100%;min-width:0;margin:0;padding:6px 8px;border:1px solid var(--bx-line);border-radius:6px;background:var(--bx-bg-raised);color:var(--bx-ink);font:inherit;font-size:.92rem;line-height:1.3;box-shadow:none;height:auto}
+#bx-root .bx-bld textarea{resize:vertical;font-size:.95rem}
+#bx-root .bx-bld input:focus,#bx-root .bx-bld select:focus,#bx-root .bx-bld textarea:focus{outline:2px solid var(--bx-accent);outline-offset:0}
+#bx-root .bx-bld-chk{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;margin:4px 16px 4px 0;cursor:pointer;color:var(--bx-ink)}
+#bx-root .bx-bld-chk input{width:auto;margin:0;accent-color:var(--bx-accent)}
+#bx-root .bx-bld-calc{font-size:.88rem;color:var(--bx-ink);margin:4px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.8rem}
+#bx-root .bx-bld-calc:empty{display:none}
+#bx-root .bx-bld-suggest{font-family:inherit;font-size:.86rem;font-style:italic;color:var(--bx-ink-dim)}
+#bx-root .bx-bld-start{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+#bx-root .bx-bld-start input{flex:1;min-width:200px;width:auto}
+#bx-root .bx-bld-sub{display:flex;flex-direction:column;gap:6px;margin:8px 0;font-size:.82rem;color:var(--bx-ink-dim)}
+#bx-root .bx-bld-sub > span{font-size:.82rem}
+#bx-root .bx-bld-abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#bx-root .bx-bld-ab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid var(--bx-line);border-radius:8px;background:var(--bx-bg-raised);font-size:.85rem}
+#bx-root .bx-bld-ab input[type=number]{text-align:center;max-width:70px}
+#bx-root .bx-bld-ab .bx-bld-chk{margin:0;font-size:.78rem}
+#bx-root .bx-bld-skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px}
+#bx-root .bx-bld-skill{display:grid;grid-template-columns:1fr 110px 36px;align-items:center;gap:6px;font-size:.88rem}
+#bx-root .bx-bld-entry{border:1px solid var(--bx-line);border-radius:9px;padding:10px;margin:0 0 10px;background:var(--bx-bg-raised)}
+#bx-root .bx-bld-entry-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+#bx-root .bx-bld-entry-top > input{flex:2 1 160px;width:auto;font-weight:600}
+#bx-root .bx-bld-entry-top > select{flex:1 1 120px;width:auto}
+#bx-root .bx-bld-move{display:inline-flex;gap:4px;margin-left:auto}
+#bx-root .bx-bld-move button[disabled]{opacity:.35;cursor:default}
+#bx-root .bx-bld-dmg{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#bx-root .bx-bld-dmg input{width:64px;flex:0 0 64px}
+#bx-root .bx-bld-dmg select{width:auto;flex:0 1 140px}
+#bx-root .bx-bld-pair{display:flex;align-items:center;gap:4px}
+#bx-root .bx-bld-adds{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bx-root .bx-bld-adds select{width:auto}
+@media (max-width:900px){
+  #bx-root .bx-bld-tabs{display:flex}
+  #bx-root .bx-bld-body{grid-template-columns:minmax(0,1fr)}
+  #bx-root .bx-bld-body.bx-tab-form .bx-bld-preview{display:none}
+  #bx-root .bx-bld-body.bx-tab-preview .bx-bld-form{display:none}
+  #bx-root .bx-bld-preview{border-left:0}
+  #bx-root .bx-bld-head{padding:10px 12px}
+  #bx-root .bx-bld-form{padding:4px 12px 40px}
+  #bx-root .bx-bld-foot{padding-left:12px;padding-right:12px}
+  #bx-root .bx-bld-abil{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #bx-root .bx-bld-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #bx-root .bx-bld-where{width:100%}
+}
+#bx-root .bx-bld .bx-act-btn{width:auto;flex:0 0 auto}
+#bx-root .bx-bld-sub > .bx-act-btn{align-self:flex-start}
+
 #bx-root *{box-sizing:border-box}
 #bx-root h1,#bx-root h2,#bx-root h3,#bx-root .bx-display{font-family:'Cinzel',Georgia,serif;letter-spacing:.02em;text-wrap:balance}
 #bx-root .bx-mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
@@ -85,7 +164,8 @@ var(--parchment);color:var(--ink);font-family:'IBM Plex Sans', sans-serif;-webki
 #bx-root .bx-term:focus-visible{outline:2px solid var(--bx-accent);outline-offset:1px}
 #bx-root .bx-explain{position:relative;font-size:.9rem;line-height:1.5;background:var(--bx-bg);border:1px solid var(--bx-line);border-left:3px solid var(--bx-accent);border-radius:6px;padding:8px 34px 8px 12px;margin:-2px 0 8px}
 #bx-root .bx-explain-x{position:absolute;top:6px;right:6px;width:22px;height:22px;padding:0;border:none;background:transparent;color:var(--bx-ink-dim);cursor:pointer;font-size:.9rem}
-#bx-root .bx-gloss-hint{font-size:.8rem;color:var(--bx-ink-dim);margin:4px 0 10px}
+#bx-root .bx-gloss-hint{font-size:.8rem;color:var(--bx-ink-dim);margin:14px 0 0}
+#bx-root .bx-topbar-row2{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #bx-root .bx-sort{padding:6px 8px;border:1px solid var(--bx-line);border-radius:7px;background:var(--bx-bg);color:var(--bx-ink);font:inherit;font-size:.85rem;width:auto;flex:0 0 auto;max-width:100%}
 #bx-root .bx-text-toggle{display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--bx-ink-dim);white-space:nowrap;cursor:pointer}
 #bx-root .bx-text-toggle input{margin:0;width:auto}
@@ -203,6 +283,28 @@ var(--parchment);color:var(--ink);font-family:'IBM Plex Sans', sans-serif;-webki
   display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;padding:10px 0 8px;border-top:1px solid var(--bx-line);
 }
 #bx-root .bx-statline b{color:var(--bx-accent)}
+#bx-root .bx-hp-line{font-size:.88rem;padding:0 0 8px}
+#bx-root .bx-hp-avg{color:var(--bx-ink-dim)}
+#bx-root .bx-tray-float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:800;width:auto;margin:0;
+  background:var(--bx-accent);color:var(--bx-accent-ink);border:1px solid var(--bx-accent);border-radius:999px;padding:10px 16px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#bx-root .bx-tray-float[hidden]{display:none}
+/* v519 first-visit tour */
+#bx-root .bx-tour{position:fixed;inset:0;z-index:1000}
+#bx-root .bx-tour.bx-tour-dim{background:rgba(0,0,0,.6)}
+#bx-root .bx-tour-hole{position:fixed;border:2px solid var(--bx-accent);border-radius:10px;box-shadow:0 0 0 200vmax rgba(0,0,0,.6);pointer-events:none;transition:left .2s,top .2s,width .2s,height .2s}
+#bx-root .bx-tour-hole[hidden]{display:none}
+#bx-root .bx-tour-card{position:fixed;width:min(380px,calc(100vw - 32px));background:var(--bx-bg-raised);color:var(--bx-ink);border:2px solid var(--bx-accent);border-radius:12px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.5);text-align:left}
+#bx-root .bx-tour-step{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--bx-ink-dim);margin-bottom:4px}
+#bx-root .bx-tour-card h2{margin:0 0 6px;font-size:1.15rem;color:var(--bx-accent)}
+#bx-root .bx-tour-card p{margin:0 0 14px;font-size:.95rem;line-height:1.5}
+#bx-root .bx-tour-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#bx-root .bx-tour-next{background:var(--bx-accent);color:var(--bx-accent-ink);border:1px solid var(--bx-accent);border-radius:7px;padding:6px 14px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;width:auto;margin:0}
+#bx-root .bx-tour-btns .bx-act-btn{margin:0}
+#bx-root .bx-guide-tour{margin:6px 0 4px}
+/* v517: the CC logo sits at the bottom of the Beastiary page instead of floating over the filters */
+body:has(#bx-root) #brand-badge{position:static!important;display:flex;justify-content:center;margin:24px 0 18px;opacity:.8}
+#bx-root .bx-tray-float:focus-visible{outline:2px solid var(--bx-ink);outline-offset:2px}
+#bx-root .bx-card .bx-row1 > .bx-srd-badge{flex:0 0 auto;align-self:center}
 #bx-root .bx-speed-line{font-size:.88rem;padding:0 0 10px;border-bottom:1px solid var(--bx-line);margin-bottom:12px}
 #bx-root .bx-speed-line b{color:var(--bx-accent)}
 #bx-root .bx-ability-table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:.85rem}
@@ -394,7 +496,7 @@ async function handleAuthSubmit(){
     authBusy=!1,authModalError="Couldn't reach the server — check your connection and try again.",renderAuthModal();
   }
 }
-async function enterCloudMode(){try{const{data:data,error:error}=await supabaseClient.from("characters").select("id,name,updated_at").eq("user_id",authUser.id).order("updated_at",{ascending:!1});if(error)return void failCloudMode("Signed in, but couldn't load your saved characters ("+error.message+"). You're back to this device's local characters for now — try signing in again once that's resolved.");if(data&&data.length)roster={index:data.map(r=>({id:r.id,name:r.name||""})),activeId:data[0].id},state=await cloudLoadCharacterData(roster.activeId);else{state=structuredClone(DEFAULT_STATE);const newId=await cloudCreateCharacter(state);roster={index:[{id:newId,name:""}],activeId:newId}}await loadHomebrewClassesForCurrentMode(),"homebrew"===currentView&&applyHomebrewRoute(homebrewRoute),render(),renderConnectivityBanner(),showToast("Signed in — your characters are now synced to your account."),"campaign"===currentView&&handleCampaignRouteEntry(),refreshActiveCharacterCampaignLinks()}catch(e){console.error("Cloud sync failed:",e),failCloudMode("Signed in, but couldn't reach the server to load your characters ("+(e&&e.message?e.message:"see console for details")+"). You're back to this device's local characters for now.")}}async function failCloudMode(message){authUser=null,roster=loadRoster(),state=loadState(),await loadHomebrewClassesForCurrentMode(),renderAuthBar(),render(),renderConnectivityBanner(),showToast(message)}async function cloudLoadCharacterData(id){try{const{data:data,error:error}=await supabaseClient.from("characters").select("data").eq("id",id).single();return error||!data?structuredClone(DEFAULT_STATE):parseCharacterState(JSON.stringify(data.data))}catch(e){return structuredClone(DEFAULT_STATE)}}async function cloudCreateCharacter(initialState){try{const{data:data,error:error}=await supabaseClient.from("characters").insert({user_id:authUser.id,name:initialState.name||"",data:initialState}).select("id").single();return error?(showToast("Couldn't create a new character in your account: "+error.message),genCharId()):data.id}catch(e){return showToast("Couldn't reach the server to create that character."),genCharId()}}let _cloudSyncPending=!1;async function cloudSaveCharacter(){if(authUser){try{const{error:error}=await supabaseClient.from("characters").update({name:state.name||"",data:state,updated_at:(new Date).toISOString()}).eq("id",roster.activeId).eq("user_id",authUser.id);error?(_cloudSyncPending||showToast("Couldn't sync your latest changes to your account — they're still saved on this device."),_cloudSyncPending=!0):_cloudSyncPending&&(_cloudSyncPending=!1,showToast("Back in sync — your changes are saved to your account again."))}catch(e){_cloudSyncPending||showToast("Couldn't reach the server to sync — your changes are still saved on this device."),_cloudSyncPending=!0}renderConnectivityBanner()}}function renderConnectivityBanner(){const el=document.getElementById("connectivity-banner");el&&(isCloudMode()?navigator.onLine?_cloudSyncPending?(el.textContent="Couldn't reach the server to sync — retrying…",el.className="show"):el.className="":(el.textContent="Offline — changes are saved on this device and will sync once you're back online.",el.className="show"):el.className="")}async function cloudDeleteCharacter(id){try{const{error:error}=await supabaseClient.from("characters").delete().eq("id",id).eq("user_id",authUser.id);error&&showToast("Couldn't delete that character from your account.")}catch(e){showToast("Couldn't reach the server to delete that character.")}}window.addEventListener("offline",renderConnectivityBanner),window.addEventListener("online",()=>{renderConnectivityBanner(),_cloudSyncPending&&isCloudMode()&&cloudSaveCharacter()});let homebrewClasses=[];function newHomebrewClassId(){return"hb_"+Math.random().toString(36).slice(2)+Date.now().toString(36)}function loadHomebrewClassesLocal(){try{const raw=localStorage.getItem("dnd_homebrew_classes");return raw?JSON.parse(raw):[]}catch(e){return[]}}function saveHomebrewClassesLocal(){try{localStorage.setItem("dnd_homebrew_classes",JSON.stringify(homebrewClasses))}catch(e){}}async function cloudLoadHomebrewClasses(){try{const{data:data,error:error}=await supabaseClient.from("homebrew_classes").select("id,data").eq("user_id",authUser.id).order("updated_at",{ascending:!1});if(error)return void(homebrewClasses=[]);homebrewClasses=(data||[]).map(r=>Object.assign({id:r.id},r.data))}catch(e){homebrewClasses=[]}}async function cloudSaveHomebrewClass(def){const payload={user_id:authUser.id,name:def.name||"",data:def,updated_at:(new Date).toISOString()};try{if(def.id&&homebrewClasses.some(h=>h.id===def.id)){const{error:error}=await supabaseClient.from("homebrew_classes").update(payload).eq("id",def.id).eq("user_id",authUser.id);if(error)return showToast("Couldn't save your homebrew class: "+error.message),!1}else{def.id=def.id||newHomebrewClassId();const{error:error}=await supabaseClient.from("homebrew_classes").insert(Object.assign({id:def.id},payload));if(error)return showToast("Couldn't save your homebrew class: "+error.message),!1}return!0}catch(e){return showToast("Couldn't reach the server to save your homebrew class."),!1}}async function cloudDeleteHomebrewClass(id){try{const{error:error}=await supabaseClient.from("homebrew_classes").delete().eq("id",id).eq("user_id",authUser.id);error&&showToast("Couldn't delete that homebrew class from your account.")}catch(e){showToast("Couldn't reach the server to delete that homebrew class.")}}async function loadHomebrewClassesForCurrentMode(){isCloudMode()?await cloudLoadHomebrewClasses():homebrewClasses=loadHomebrewClassesLocal()}async function saveHomebrewClassDef(def){if(isCloudMode()){if(!await cloudSaveHomebrewClass(def))return!1}else def.id=def.id||newHomebrewClassId();const idx=homebrewClasses.findIndex(h=>h.id===def.id);return idx>=0?homebrewClasses[idx]=def:homebrewClasses.push(def),isCloudMode()||saveHomebrewClassesLocal(),!0}async function deleteHomebrewClassDef(id){isCloudMode()&&await cloudDeleteHomebrewClass(id),homebrewClasses=homebrewClasses.filter(h=>h.id!==id),isCloudMode()||saveHomebrewClassesLocal()}function homebrewDefFor(c){return c&&"Custom"===c.cls&&c.homebrewClassId&&homebrewClasses.find(h=>h.id===c.homebrewClassId)||null}function homebrewResourceMax(res,level){if(!res||!res.scaling)return 0;const lvl=Math.max(0,Math.min(20,parseInt(level)||0));if(lvl<1)return 0;const s=res.scaling;switch(s.type){case"fixed":return lvl>=(parseInt(s.fromLevel)||1)&&parseInt(s.value)||0;case"stepped":{let count=0;return(s.steps||[]).slice().sort((a,b)=>(parseInt(a.level)||0)-(parseInt(b.level)||0)).forEach(step=>{lvl>=(parseInt(step.level)||0)&&(count=parseInt(step.count)||0)}),count}case"abilityMod":return Math.max(1,mod(abilTotal(s.ability||"cha")));case"levelMultiple":return lvl*(parseInt(s.multiplier)||1);default:return 0}}function homebrewRechargeLabel(recharge){return"all"===recharge?"fully refills on a Short Rest":"plusOne"===recharge?"regains 1 use on a Short Rest":"only refills on a Long Rest"}const HOMEBREW_MANDATORY_FEATURES={4:"Ability Score Improvement",8:"Ability Score Improvement",12:"Ability Score Improvement",16:"Ability Score Improvement",19:"Epic Boon"};function classFeatureTableOf(c){if(c&&"Custom"===c.cls&&c.homebrewClassId){const def=homebrewDefFor(c);if(!def)return[];const byLevel={};return(def.features||[]).forEach(f=>{f.name&&(f.description&&(FEATURE_LIB[f.name]=f.description),(byLevel[f.level]=byLevel[f.level]||[]).push(f.name))}),Object.keys(HOMEBREW_MANDATORY_FEATURES).forEach(lvl=>{const fname=HOMEBREW_MANDATORY_FEATURES[lvl],l=parseInt(lvl);byLevel[l]||(byLevel[l]=[]),byLevel[l].includes(fname)||byLevel[l].push(fname)}),Object.keys(byLevel).map(l=>[parseInt(l),byLevel[l]]).sort((a,b)=>a[0]-b[0])}return CLASS_TABLE[c&&c.cls||""]||[]}function renderHomebrewResourcePips(fname,res,level){const max=homebrewResourceMax(res,level);if(max<=0)return"";const entryKey="HB:"+fname,used=Math.min(state.resourceUsed&&state.resourceUsed[entryKey]||0,max);let boxes="";for(let i=0;i<max;i++)boxes+=`<span class="slot-box ${i<used?"used":""}" data-resource-pip="${entryKey}" data-resource-pip-index="${i}"></span>`;return`<div class="small-label" style="margin-top:6px;">${res.label||"Uses"} (${homebrewRechargeLabel(res.recharge)})</div><div class="slots-row">${boxes}</div>`}function isHomebrewFeatureEffectOn(f){return!(!f||!f.toggleEffect)&&("static"===f.toggleEffect.mode||!(!state.homebrewEffectActive||!state.homebrewEffectActive[f.name]))}function renderHomebrewEffectToggle(f){const eff=f.toggleEffect,isStatic="static"===eff.mode,on=isHomebrewFeatureEffectOn(f),modsText=(eff.mods||[]).map(m=>{const label=(EQUIP_STAT_OPTIONS.find(([k])=>k===m.stat)||[,m.stat])[1],amt=parseInt(m.amount)||0;return`${amt>=0?"+":""}${amt} ${label}`}).join(", ");return`<div class="item-box" style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;">\n    <div>\n      ${isStatic?`<div style="font-size:12.5px;">&#10003; ${escapeHtml(eff.desc||"Always active")} <span class="small-label">(automatic)</span></div>`:`<label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">\n        <input type="checkbox" class="check" data-hb-effect-toggle="${escapeAttr(f.name)}" ${on?"checked":""}> ${escapeHtml(eff.desc||"Active")}\n      </label>`}\n      ${modsText?`<div class="small-label" style="margin-left:22px;">${escapeHtml(modsText)}${!isStatic&&eff.durationNote?" — "+escapeHtml(eff.durationNote):""}</div>`:!isStatic&&eff.durationNote?`<div class="small-label" style="margin-left:22px;">${escapeHtml(eff.durationNote)}</div>`:""}\n    </div>\n  </div>`}function casterTypeOf(c){if(c&&"Custom"===c.cls&&c.homebrewClassId){const def=homebrewDefFor(c);return def&&def.casterType||"none"}return CLASS_CASTER_TYPE[c&&c.cls||""]}function routeFromHash(h){if("#settings"===h)return{view:"settings",route:null};if("#charsettings"===h)return{view:"charSettings",route:null};if("#campaign"===h)return{view:"campaign",route:{mode:"hub"}};let m=h.match(/^#campaign\/([0-9a-zA-Z-]+)$/);return m?{view:"campaign",route:{mode:"detail",id:m[1]}}:(m=h.match(/^#join\/([0-9a-z]+)$/i),m?{view:"campaign",route:{mode:"join",code:m[1]}}:"#homebrew"===h?{view:"homebrew",route:{mode:"hub"}}:(m=h.match(/^#homebrew\/(.+)$/),m?{view:"homebrew",route:{mode:"edit",id:m[1]}}:"#bestiary"===h||0===h.indexOf("#bestiary/")?{view:"bestiary",route:null}:{view:"sheet",route:null}))}function goToCampaignHub(){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub(),"#campaign"!==location.hash&&(location.hash="campaign"),currentView="campaign",campaignRoute={mode:"hub"},campaignHubError="",dmSettingsPageOpen=!1,render(),window.scrollTo(0,0),loadCampaignHubData()}function applyHomebrewRoute(route){if(homebrewRoute=route,homebrewFeatureModalState=null,route&&"edit"===route.mode)if("new"===route.id)homebrewDraft={id:null,name:"",hitDie:8,hpScaling:"fixed",savingThrows:[],primaryAbility:[],casterType:"none",spellcastingAbility:"",proficiencies:{armor:[],weapons:[],skills:[],tools:[]},features:[]};else{const existing=homebrewClasses.find(h=>h.id===route.id);homebrewDraft=existing?structuredClone(existing):null}else homebrewDraft=null}function goToHomebrewHub(){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub(),"#homebrew"!==location.hash&&(location.hash="homebrew"),currentView="homebrew",applyHomebrewRoute({mode:"hub"}),render(),window.scrollTo(0,0)}function goToHomebrewEdit(id){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub();const h="#homebrew/"+id;location.hash!==h&&(location.hash=h),currentView="homebrew",applyHomebrewRoute({mode:"edit",id:id}),render(),window.scrollTo(0,0)}function goToBestiary(){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub(),"#bestiary"!==location.hash&&(location.hash="bestiary"),currentView="bestiary",render(),window.scrollTo(0,0),ensureBestiaryLoaded()}function loadBestiaryData(){return bestiaryData?Promise.resolve(bestiaryData):bestiaryLoadPromise||(bestiaryLoadPromise=fetch("monsters.json?v="+BX_DATA_VERSION).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(json=>{const data=Array.isArray(json)?json:json&&json.monsters;if(!Array.isArray(data))throw new Error("unexpected data format");return data}).then(data=>(bestiaryData=data,bestiaryLoadError="",bestiaryLoadPromise=null,data)).catch(err=>{throw bestiaryLoadError="Couldn't load the Beastiary data ("+err.message+"). Check your connection and try again.",bestiaryLoadPromise=null,err}),bestiaryLoadPromise)}function ensureBestiaryLoaded(){bestiaryData||loadBestiaryData().then(()=>renderPreserveScroll()).catch(()=>renderPreserveScroll())}function goToCampaignDetail(id){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub();const h="#campaign/"+id;location.hash!==h&&(location.hash=h),currentView="campaign",campaignRoute={mode:"detail",id:id},campaignDetailData=null,campaignDetailError="",dmSettingsPageOpen=!1,dmCampaignPageTab="combat",render(),window.scrollTo(0,0),loadCampaignDetailData(id)}function handleCampaignRouteEntry(){campaignRoute&&("hub"===campaignRoute.mode?loadCampaignHubData():"detail"===campaignRoute.mode?loadCampaignDetailData(campaignRoute.id):"join"===campaignRoute.mode&&render())}function renderCampaignPage(){return campaignRoute?"hub"===campaignRoute.mode?renderCampaignHubPage():"detail"===campaignRoute.mode?renderCampaignDetailPage(campaignRoute.id):"join"===campaignRoute.mode?renderCampaignJoinPage(campaignRoute.code):"":""}function campaignSignInPrompt(message){return`<div class="card open"><div class="card-body">\n    <p>${escapeHtml(message)}</p>\n    <div class="toolbar">\n      <button class="small" id="btn-campaign-signup">Sign Up</button>\n      <button class="ghost small" id="btn-campaign-login">Log In</button>\n    </div>\n  </div></div>`}let campaignHubData=null,campaignHubLoading=!1,campaignHubError="",showNewCampaignModal=!1,newCampaignNameDraft="",campaignCreateBusy=!1;async function loadCampaignHubData(){if(authUser){campaignHubLoading=!0,render();try{const[dmRes,memRes]=await Promise.all([supabaseClient.from("campaigns").select("id,name,level_up_mode,created_at").eq("dm_user_id",authUser.id).order("created_at",{ascending:!1}),supabaseClient.from("campaign_members").select("campaign_id, campaigns(name)").eq("user_id",authUser.id)]);if(dmRes.error)throw dmRes.error;if(memRes.error)throw memRes.error;campaignHubData={dmCampaigns:dmRes.data||[],memberCampaigns:(memRes.data||[]).map(r=>({id:r.campaign_id,name:r.campaigns&&r.campaigns.name||"Campaign"}))},campaignHubError=""}catch(e){campaignHubError="Couldn't load your campaigns ("+(e&&e.message?e.message:"connection error")+")."}campaignHubLoading=!1,render()}}async function createCampaign(){const name=(newCampaignNameDraft||"").trim()||"New Campaign";campaignCreateBusy=!0,render();try{const{data:data,error:error}=await supabaseClient.from("campaigns").insert({dm_user_id:authUser.id,name:name}).select("id").single();if(error)throw error;showNewCampaignModal=!1,newCampaignNameDraft="",campaignCreateBusy=!1,showToast("Campaign created!"),goToCampaignDetail(data.id)}catch(e){campaignCreateBusy=!1,showToast("Couldn't create that campaign ("+(e&&e.message?e.message:"connection error")+")."),render()}}function renderCampaignHubPage(){const header='<div class="masthead" style="justify-content:space-between;align-items:center;flex-wrap:wrap;">\n    <h1>Campaigns</h1>\n  </div>';if(!authUser)return header+campaignSignInPrompt("Campaigns need an account, so the DM and every player always see the same live data. Log in or sign up to create or join one.");if(campaignHubLoading&&!campaignHubData)return header+'<div class="card open"><div class="card-body"><p class="small-label">Loading your campaigns…</p></div></div>';const dmList=campaignHubData&&campaignHubData.dmCampaigns||[],memberList=campaignHubData&&campaignHubData.memberCampaigns||[];return header+`\n    ${campaignHubError?`<div class="item-box" style="color:var(--wine-light);margin-bottom:10px;">${escapeHtml(campaignHubError)}</div>`:""}\n    <div class="card open">\n      <div class="card-head"><h2 class="head-title">Campaigns You're Running</h2></div>\n      <div class="card-body">\n        ${dmList.length?dmList.map(c=>campaignHubRow(c,!0)).join(""):'<p class="small-label">You haven\'t created a campaign yet.</p>'}\n        <div class="toolbar"><button class="small" id="btn-new-campaign">+ New Campaign</button></div>\n      </div>\n    </div>\n    <div class="card open">\n      <div class="card-head"><h2 class="head-title">Campaigns You're In</h2></div>\n      <div class="card-body">\n        ${memberList.length?memberList.map(c=>campaignHubRow(c,!1)).join(""):'<p class="small-label">You haven\'t joined a campaign yet — ask your DM for an invite link.</p>'}\n      </div>\n    </div>\n    ${renderNewCampaignModal()}\n    ${renderToast()}\n  `}function campaignHubRow(c,isDm){return`<div class="item-box campaign-row">\n    <div><strong>${escapeHtml(c.name)}</strong>${isDm?' <span class="small-label">(DM)</span>':""}</div>\n    <button class="ghost small" data-open-campaign="${c.id}">Open</button>\n  </div>`}function renderNewCampaignModal(){return showNewCampaignModal?`<div class="auth-modal-overlay" id="new-campaign-overlay">\n    <div class="auth-modal">\n      <h2>New Campaign</h2>\n      <input type="text" id="new-campaign-name" placeholder="Campaign name" value="${escapeAttr(newCampaignNameDraft)}" maxlength="80">\n      <button class="small" id="btn-create-campaign" style="width:100%;" ${campaignCreateBusy?"disabled":""}>${campaignCreateBusy?"Creating…":"Create Campaign"}</button>\n      <div class="auth-switch"><a id="btn-cancel-new-campaign">Cancel</a></div>\n    </div>\n  </div>`:""}const MS_ABILS=["str","dex","con","int","wis","cha"],MS_DICE=[4,6,8,10,12,20];let msLastRoll={},msAdv={},statEditState=null;
+async function enterCloudMode(){try{const{data:data,error:error}=await supabaseClient.from("characters").select("id,name,updated_at").eq("user_id",authUser.id).order("updated_at",{ascending:!1});if(error)return void failCloudMode("Signed in, but couldn't load your saved characters ("+error.message+"). You're back to this device's local characters for now — try signing in again once that's resolved.");if(data&&data.length)roster={index:data.map(r=>({id:r.id,name:r.name||""})),activeId:data[0].id},state=await cloudLoadCharacterData(roster.activeId);else{state=structuredClone(DEFAULT_STATE);const newId=await cloudCreateCharacter(state);roster={index:[{id:newId,name:""}],activeId:newId}}await loadHomebrewClassesForCurrentMode(),"homebrew"===currentView&&applyHomebrewRoute(homebrewRoute),render(),renderConnectivityBanner(),showToast("Signed in — your characters are now synced to your account."),"campaign"===currentView&&handleCampaignRouteEntry(),refreshActiveCharacterCampaignLinks()}catch(e){console.error("Cloud sync failed:",e),failCloudMode("Signed in, but couldn't reach the server to load your characters ("+(e&&e.message?e.message:"see console for details")+"). You're back to this device's local characters for now.")}}async function failCloudMode(message){authUser=null,roster=loadRoster(),state=loadState(),await loadHomebrewClassesForCurrentMode(),renderAuthBar(),render(),renderConnectivityBanner(),showToast(message)}async function cloudLoadCharacterData(id){try{const{data:data,error:error}=await supabaseClient.from("characters").select("data").eq("id",id).single();return error||!data?structuredClone(DEFAULT_STATE):parseCharacterState(JSON.stringify(data.data))}catch(e){return structuredClone(DEFAULT_STATE)}}async function cloudCreateCharacter(initialState){try{const{data:data,error:error}=await supabaseClient.from("characters").insert({user_id:authUser.id,name:initialState.name||"",data:initialState}).select("id").single();return error?(showToast("Couldn't create a new character in your account: "+error.message),genCharId()):data.id}catch(e){return showToast("Couldn't reach the server to create that character."),genCharId()}}let _cloudSyncPending=!1;async function cloudSaveCharacter(){if(authUser){try{const{error:error}=await supabaseClient.from("characters").update({name:state.name||"",data:state,updated_at:(new Date).toISOString()}).eq("id",roster.activeId).eq("user_id",authUser.id);error?(_cloudSyncPending||showToast("Couldn't sync your latest changes to your account — they're still saved on this device."),_cloudSyncPending=!0):_cloudSyncPending&&(_cloudSyncPending=!1,showToast("Back in sync — your changes are saved to your account again."))}catch(e){_cloudSyncPending||showToast("Couldn't reach the server to sync — your changes are still saved on this device."),_cloudSyncPending=!0}renderConnectivityBanner()}}function renderConnectivityBanner(){const el=document.getElementById("connectivity-banner");el&&(isCloudMode()?navigator.onLine?_cloudSyncPending?(el.textContent="Couldn't reach the server to sync — retrying…",el.className="show"):el.className="":(el.textContent="Offline — changes are saved on this device and will sync once you're back online.",el.className="show"):el.className="")}async function cloudDeleteCharacter(id){try{const{error:error}=await supabaseClient.from("characters").delete().eq("id",id).eq("user_id",authUser.id);error&&showToast("Couldn't delete that character from your account.")}catch(e){showToast("Couldn't reach the server to delete that character.")}}window.addEventListener("offline",renderConnectivityBanner),window.addEventListener("online",()=>{renderConnectivityBanner(),_cloudSyncPending&&isCloudMode()&&cloudSaveCharacter()});let homebrewClasses=[];function newHomebrewClassId(){return"hb_"+Math.random().toString(36).slice(2)+Date.now().toString(36)}function loadHomebrewClassesLocal(){try{const raw=localStorage.getItem("dnd_homebrew_classes");return raw?JSON.parse(raw):[]}catch(e){return[]}}function saveHomebrewClassesLocal(){try{localStorage.setItem("dnd_homebrew_classes",JSON.stringify(homebrewClasses))}catch(e){}}async function cloudLoadHomebrewClasses(){try{const{data:data,error:error}=await supabaseClient.from("homebrew_classes").select("id,data").eq("user_id",authUser.id).order("updated_at",{ascending:!1});if(error)return void(homebrewClasses=[]);homebrewClasses=(data||[]).map(r=>Object.assign({id:r.id},r.data))}catch(e){homebrewClasses=[]}}async function cloudSaveHomebrewClass(def){const payload={user_id:authUser.id,name:def.name||"",data:def,updated_at:(new Date).toISOString()};try{if(def.id&&homebrewClasses.some(h=>h.id===def.id)){const{error:error}=await supabaseClient.from("homebrew_classes").update(payload).eq("id",def.id).eq("user_id",authUser.id);if(error)return showToast("Couldn't save your homebrew class: "+error.message),!1}else{def.id=def.id||newHomebrewClassId();const{error:error}=await supabaseClient.from("homebrew_classes").insert(Object.assign({id:def.id},payload));if(error)return showToast("Couldn't save your homebrew class: "+error.message),!1}return!0}catch(e){return showToast("Couldn't reach the server to save your homebrew class."),!1}}async function cloudDeleteHomebrewClass(id){try{const{error:error}=await supabaseClient.from("homebrew_classes").delete().eq("id",id).eq("user_id",authUser.id);error&&showToast("Couldn't delete that homebrew class from your account.")}catch(e){showToast("Couldn't reach the server to delete that homebrew class.")}}async function loadHomebrewClassesForCurrentMode(){isCloudMode()?await cloudLoadHomebrewClasses():homebrewClasses=loadHomebrewClassesLocal();try{bxCustomLoadedFor=null;bxOfficial&&bxCustomEnsure()}catch(e){}}async function saveHomebrewClassDef(def){if(isCloudMode()){if(!await cloudSaveHomebrewClass(def))return!1}else def.id=def.id||newHomebrewClassId();const idx=homebrewClasses.findIndex(h=>h.id===def.id);return idx>=0?homebrewClasses[idx]=def:homebrewClasses.push(def),isCloudMode()||saveHomebrewClassesLocal(),!0}async function deleteHomebrewClassDef(id){isCloudMode()&&await cloudDeleteHomebrewClass(id),homebrewClasses=homebrewClasses.filter(h=>h.id!==id),isCloudMode()||saveHomebrewClassesLocal()}function homebrewDefFor(c){return c&&"Custom"===c.cls&&c.homebrewClassId&&homebrewClasses.find(h=>h.id===c.homebrewClassId)||null}function homebrewResourceMax(res,level){if(!res||!res.scaling)return 0;const lvl=Math.max(0,Math.min(20,parseInt(level)||0));if(lvl<1)return 0;const s=res.scaling;switch(s.type){case"fixed":return lvl>=(parseInt(s.fromLevel)||1)&&parseInt(s.value)||0;case"stepped":{let count=0;return(s.steps||[]).slice().sort((a,b)=>(parseInt(a.level)||0)-(parseInt(b.level)||0)).forEach(step=>{lvl>=(parseInt(step.level)||0)&&(count=parseInt(step.count)||0)}),count}case"abilityMod":return Math.max(1,mod(abilTotal(s.ability||"cha")));case"levelMultiple":return lvl*(parseInt(s.multiplier)||1);default:return 0}}function homebrewRechargeLabel(recharge){return"all"===recharge?"fully refills on a Short Rest":"plusOne"===recharge?"regains 1 use on a Short Rest":"only refills on a Long Rest"}const HOMEBREW_MANDATORY_FEATURES={4:"Ability Score Improvement",8:"Ability Score Improvement",12:"Ability Score Improvement",16:"Ability Score Improvement",19:"Epic Boon"};function classFeatureTableOf(c){if(c&&"Custom"===c.cls&&c.homebrewClassId){const def=homebrewDefFor(c);if(!def)return[];const byLevel={};return(def.features||[]).forEach(f=>{f.name&&(f.description&&(FEATURE_LIB[f.name]=f.description),(byLevel[f.level]=byLevel[f.level]||[]).push(f.name))}),Object.keys(HOMEBREW_MANDATORY_FEATURES).forEach(lvl=>{const fname=HOMEBREW_MANDATORY_FEATURES[lvl],l=parseInt(lvl);byLevel[l]||(byLevel[l]=[]),byLevel[l].includes(fname)||byLevel[l].push(fname)}),Object.keys(byLevel).map(l=>[parseInt(l),byLevel[l]]).sort((a,b)=>a[0]-b[0])}return CLASS_TABLE[c&&c.cls||""]||[]}function renderHomebrewResourcePips(fname,res,level){const max=homebrewResourceMax(res,level);if(max<=0)return"";const entryKey="HB:"+fname,used=Math.min(state.resourceUsed&&state.resourceUsed[entryKey]||0,max);let boxes="";for(let i=0;i<max;i++)boxes+=`<span class="slot-box ${i<used?"used":""}" data-resource-pip="${entryKey}" data-resource-pip-index="${i}"></span>`;return`<div class="small-label" style="margin-top:6px;">${res.label||"Uses"} (${homebrewRechargeLabel(res.recharge)})</div><div class="slots-row">${boxes}</div>`}function isHomebrewFeatureEffectOn(f){return!(!f||!f.toggleEffect)&&("static"===f.toggleEffect.mode||!(!state.homebrewEffectActive||!state.homebrewEffectActive[f.name]))}function renderHomebrewEffectToggle(f){const eff=f.toggleEffect,isStatic="static"===eff.mode,on=isHomebrewFeatureEffectOn(f),modsText=(eff.mods||[]).map(m=>{const label=(EQUIP_STAT_OPTIONS.find(([k])=>k===m.stat)||[,m.stat])[1],amt=parseInt(m.amount)||0;return`${amt>=0?"+":""}${amt} ${label}`}).join(", ");return`<div class="item-box" style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;">\n    <div>\n      ${isStatic?`<div style="font-size:12.5px;">&#10003; ${escapeHtml(eff.desc||"Always active")} <span class="small-label">(automatic)</span></div>`:`<label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">\n        <input type="checkbox" class="check" data-hb-effect-toggle="${escapeAttr(f.name)}" ${on?"checked":""}> ${escapeHtml(eff.desc||"Active")}\n      </label>`}\n      ${modsText?`<div class="small-label" style="margin-left:22px;">${escapeHtml(modsText)}${!isStatic&&eff.durationNote?" — "+escapeHtml(eff.durationNote):""}</div>`:!isStatic&&eff.durationNote?`<div class="small-label" style="margin-left:22px;">${escapeHtml(eff.durationNote)}</div>`:""}\n    </div>\n  </div>`}function casterTypeOf(c){if(c&&"Custom"===c.cls&&c.homebrewClassId){const def=homebrewDefFor(c);return def&&def.casterType||"none"}return CLASS_CASTER_TYPE[c&&c.cls||""]}function routeFromHash(h){if("#settings"===h)return{view:"settings",route:null};if("#charsettings"===h)return{view:"charSettings",route:null};if("#campaign"===h)return{view:"campaign",route:{mode:"hub"}};let m=h.match(/^#campaign\/([0-9a-zA-Z-]+)$/);return m?{view:"campaign",route:{mode:"detail",id:m[1]}}:(m=h.match(/^#join\/([0-9a-z]+)$/i),m?{view:"campaign",route:{mode:"join",code:m[1]}}:"#homebrew"===h?{view:"homebrew",route:{mode:"hub"}}:(m=h.match(/^#homebrew\/(.+)$/),m?{view:"homebrew",route:{mode:"edit",id:m[1]}}:"#bestiary"===h||0===h.indexOf("#bestiary/")?{view:"bestiary",route:null}:{view:"sheet",route:null}))}function goToCampaignHub(){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub(),"#campaign"!==location.hash&&(location.hash="campaign"),currentView="campaign",campaignRoute={mode:"hub"},campaignHubError="",dmSettingsPageOpen=!1,render(),window.scrollTo(0,0),loadCampaignHubData()}function applyHomebrewRoute(route){if(homebrewRoute=route,homebrewFeatureModalState=null,route&&"edit"===route.mode)if("new"===route.id)homebrewDraft={id:null,name:"",hitDie:8,hpScaling:"fixed",savingThrows:[],primaryAbility:[],casterType:"none",spellcastingAbility:"",proficiencies:{armor:[],weapons:[],skills:[],tools:[]},features:[]};else{const existing=homebrewClasses.find(h=>h.id===route.id);homebrewDraft=existing?structuredClone(existing):null}else homebrewDraft=null}function goToHomebrewHub(){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub(),"#homebrew"!==location.hash&&(location.hash="homebrew"),currentView="homebrew",applyHomebrewRoute({mode:"hub"}),render(),window.scrollTo(0,0)}function goToHomebrewEdit(id){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub();const h="#homebrew/"+id;location.hash!==h&&(location.hash=h),currentView="homebrew",applyHomebrewRoute({mode:"edit",id:id}),render(),window.scrollTo(0,0)}function goToBestiary(){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub(),"#bestiary"!==location.hash&&(location.hash="bestiary"),currentView="bestiary",render(),window.scrollTo(0,0),ensureBestiaryLoaded()}function loadBestiaryData(){return bestiaryData?Promise.resolve(bestiaryData):bestiaryLoadPromise||(bestiaryLoadPromise=fetch("monsters.json?v="+BX_DATA_VERSION).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(json=>{const data=Array.isArray(json)?json:json&&json.monsters;if(!Array.isArray(data))throw new Error("unexpected data format");return data}).then(data=>(bxOfficial=data,bestiaryData=data,bxCustomMerge(),bestiaryLoadError="",bestiaryLoadPromise=null,bxCustomEnsure(),bestiaryData)).catch(err=>{throw bestiaryLoadError="Couldn't load the Beastiary data ("+err.message+"). Check your connection and try again.",bestiaryLoadPromise=null,err}),bestiaryLoadPromise)}function ensureBestiaryLoaded(){bestiaryData||loadBestiaryData().then(()=>renderPreserveScroll()).catch(()=>renderPreserveScroll())}function goToCampaignDetail(id){teardownCampaignRollSub(),teardownCampaignMembersSub(),teardownCampaignCharactersSub();const h="#campaign/"+id;location.hash!==h&&(location.hash=h),currentView="campaign",campaignRoute={mode:"detail",id:id},campaignDetailData=null,campaignDetailError="",dmSettingsPageOpen=!1,dmCampaignPageTab="combat",render(),window.scrollTo(0,0),loadCampaignDetailData(id)}function handleCampaignRouteEntry(){campaignRoute&&("hub"===campaignRoute.mode?loadCampaignHubData():"detail"===campaignRoute.mode?loadCampaignDetailData(campaignRoute.id):"join"===campaignRoute.mode&&render())}function renderCampaignPage(){return campaignRoute?"hub"===campaignRoute.mode?renderCampaignHubPage():"detail"===campaignRoute.mode?renderCampaignDetailPage(campaignRoute.id):"join"===campaignRoute.mode?renderCampaignJoinPage(campaignRoute.code):"":""}function campaignSignInPrompt(message){return`<div class="card open"><div class="card-body">\n    <p>${escapeHtml(message)}</p>\n    <div class="toolbar">\n      <button class="small" id="btn-campaign-signup">Sign Up</button>\n      <button class="ghost small" id="btn-campaign-login">Log In</button>\n    </div>\n  </div></div>`}let campaignHubData=null,campaignHubLoading=!1,campaignHubError="",showNewCampaignModal=!1,newCampaignNameDraft="",campaignCreateBusy=!1;async function loadCampaignHubData(){if(authUser){campaignHubLoading=!0,render();try{const[dmRes,memRes]=await Promise.all([supabaseClient.from("campaigns").select("id,name,level_up_mode,created_at").eq("dm_user_id",authUser.id).order("created_at",{ascending:!1}),supabaseClient.from("campaign_members").select("campaign_id, campaigns(name)").eq("user_id",authUser.id)]);if(dmRes.error)throw dmRes.error;if(memRes.error)throw memRes.error;campaignHubData={dmCampaigns:dmRes.data||[],memberCampaigns:(memRes.data||[]).map(r=>({id:r.campaign_id,name:r.campaigns&&r.campaigns.name||"Campaign"}))},campaignHubError=""}catch(e){campaignHubError="Couldn't load your campaigns ("+(e&&e.message?e.message:"connection error")+")."}campaignHubLoading=!1,render()}}async function createCampaign(){const name=(newCampaignNameDraft||"").trim()||"New Campaign";campaignCreateBusy=!0,render();try{const{data:data,error:error}=await supabaseClient.from("campaigns").insert({dm_user_id:authUser.id,name:name}).select("id").single();if(error)throw error;showNewCampaignModal=!1,newCampaignNameDraft="",campaignCreateBusy=!1,showToast("Campaign created!"),goToCampaignDetail(data.id)}catch(e){campaignCreateBusy=!1,showToast("Couldn't create that campaign ("+(e&&e.message?e.message:"connection error")+")."),render()}}function renderCampaignHubPage(){const header='<div class="masthead" style="justify-content:space-between;align-items:center;flex-wrap:wrap;">\n    <h1>Campaigns</h1>\n  </div>';if(!authUser)return header+campaignSignInPrompt("Campaigns need an account, so the DM and every player always see the same live data. Log in or sign up to create or join one.");if(campaignHubLoading&&!campaignHubData)return header+'<div class="card open"><div class="card-body"><p class="small-label">Loading your campaigns…</p></div></div>';const dmList=campaignHubData&&campaignHubData.dmCampaigns||[],memberList=campaignHubData&&campaignHubData.memberCampaigns||[];return header+`\n    ${campaignHubError?`<div class="item-box" style="color:var(--wine-light);margin-bottom:10px;">${escapeHtml(campaignHubError)}</div>`:""}\n    <div class="card open">\n      <div class="card-head"><h2 class="head-title">Campaigns You're Running</h2></div>\n      <div class="card-body">\n        ${dmList.length?dmList.map(c=>campaignHubRow(c,!0)).join(""):'<p class="small-label">You haven\'t created a campaign yet.</p>'}\n        <div class="toolbar"><button class="small" id="btn-new-campaign">+ New Campaign</button></div>\n      </div>\n    </div>\n    <div class="card open">\n      <div class="card-head"><h2 class="head-title">Campaigns You're In</h2></div>\n      <div class="card-body">\n        ${memberList.length?memberList.map(c=>campaignHubRow(c,!1)).join(""):'<p class="small-label">You haven\'t joined a campaign yet — ask your DM for an invite link.</p>'}\n      </div>\n    </div>\n    ${renderNewCampaignModal()}\n    ${renderToast()}\n  `}function campaignHubRow(c,isDm){return`<div class="item-box campaign-row">\n    <div><strong>${escapeHtml(c.name)}</strong>${isDm?' <span class="small-label">(DM)</span>':""}</div>\n    <button class="ghost small" data-open-campaign="${c.id}">Open</button>\n  </div>`}function renderNewCampaignModal(){return showNewCampaignModal?`<div class="auth-modal-overlay" id="new-campaign-overlay">\n    <div class="auth-modal">\n      <h2>New Campaign</h2>\n      <input type="text" id="new-campaign-name" placeholder="Campaign name" value="${escapeAttr(newCampaignNameDraft)}" maxlength="80">\n      <button class="small" id="btn-create-campaign" style="width:100%;" ${campaignCreateBusy?"disabled":""}>${campaignCreateBusy?"Creating…":"Create Campaign"}</button>\n      <div class="auth-switch"><a id="btn-cancel-new-campaign">Cancel</a></div>\n    </div>\n  </div>`:""}const MS_ABILS=["str","dex","con","int","wis","cha"],MS_DICE=[4,6,8,10,12,20];let msLastRoll={},msAdv={},statEditState=null;
 function msNum(v,d){if(null==v||""===v)return d;const n=parseInt(String(v).replace(/[−–]/g,"-").replace(/\s+/g,""));return isNaN(n)?d:n}
 function msMod(score){return Math.floor((msNum(score,10)-10)/2)}
 function msSigned(n){return(n>=0?"+":"−")+Math.abs(n)}
@@ -711,7 +813,7 @@ var BX_ALIGNMENT_ORDER=["Lawful Good","Neutral Good","Chaotic Good","Lawful Neut
 var BX_NO_HABITAT="Wanderers";
 // Bump BX_DATA_VERSION whenever monsters.json changes: the offline cache keys on the full address,
 // so a new value makes every browser fetch the fresh file instead of showing last version's copy.
-var BX_DATA_VERSION="2026-12-03j";
+var BX_DATA_VERSION="2026-12-04a";
 var BX_FAV_KEY="cc-bx-favorites",BX_TRAY_KEY="cc-bx-encounter-tray";
 function bxLoadJSON(k,def){try{var v=JSON.parse(window.localStorage.getItem(k)||"null");return v==null?def:v}catch(e){return def}}
 function bxSaveJSON(k,v){try{window.localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -722,7 +824,7 @@ function bxSetTray(t){bxSaveJSON(BX_TRAY_KEY,t.filter(function(x){return x.count
 function bxTrayAdd(slug,delta){var t=bxTray(),e=t.find(function(x){return x.slug===slug});if(e)e.count=Math.max(0,Math.min(99,e.count+delta));else if(delta>0)t.push({slug:slug,count:Math.min(99,delta)});bxSetTray(t)}
 function bxTrayCount(slug){var e=bxTray().find(function(x){return x.slug===slug});return e?e.count:0}
 function bxTrayTotal(){return bxTray().reduce(function(a,x){return a+x.count},0)}
-var BX_FEATURES=[["srd","In the SRD"],["fav","Favorites"],["legendary","Legendary Actions"],["lair","Has a Lair"],["caster","Spellcaster"],["fly","Flies"],["swim","Swims"],["burrow","Burrows"],["climb","Climbs"]];
+var BX_FEATURES=[["srd","In the SRD"],["homebrew","Homebrew"],["fav","Favorites"],["legendary","Legendary Actions"],["lair","Has a Lair"],["caster","Spellcaster"],["fly","Flies"],["swim","Swims"],["burrow","Burrows"],["climb","Climbs"]];
 var BX_SORTS=[["cr","Challenge Rating: low to high"],["cr-desc","Challenge Rating: high to low"],["name","Name: A to Z"],["type","Type, then Challenge Rating"]];
 var bxPushedSlug=!1,bxHashWired=!1;
 function bxSlugFromHash(){var m=/^#bestiary\/([^?#]+)/.exec(location.hash||"");if(!m)return null;try{return decodeURIComponent(m[1])}catch(e){return m[1]}}
@@ -751,7 +853,7 @@ function bxBuildIndex(){
     var body=[m.traits,m.actions,m.bonus_actions,m.reactions,m.legendary_actions].filter(Boolean).join("\n");
     textOf[m.slug]=(m.name+"\n"+[m.type,m.subtype,m.skills,m.senses,m.languages,m.resistances,m.immunities,m.vulnerabilities,m.weapons,m.armor,m.gear].filter(Boolean).join("\n")+"\n"+body).toLowerCase();
     var sp=String(m.speed||"").toLowerCase();
-    feat[m.slug]={srd:m.srd===!0,legendary:!!m.legendary_actions,lair:!!m.has_lair,caster:/spellcasting|casts one of the following spells/i.test(body),fly:/\bfly\b/.test(sp),swim:/\bswim\b/.test(sp),burrow:/\bburrow\b/.test(sp),climb:/\bclimb\b/.test(sp)};
+    feat[m.slug]={srd:m.srd===!0,homebrew:m.custom===!0,legendary:!!m.legendary_actions,lair:!!m.has_lair,caster:/spellcasting|casts one of the following spells/i.test(body),fly:/\bfly\b/.test(sp),swim:/\bswim\b/.test(sp),burrow:/\bburrow\b/.test(sp),climb:/\bclimb\b/.test(sp)};
     var ds=BX_DAMAGE_TYPES.filter(function(t){return new RegExp("(?:\\)|\\d)\\s+"+t+"\\s+damage","i").test(body)});
     dmgOf[m.slug]=ds;ds.forEach(function(t){dmgSet.add(t)});
   });
@@ -1079,22 +1181,36 @@ function bxRenderPanel(m){
   [["skills","Skills"],["weapons","Weapons"],["armor","Armor"],["gear","Gear"],["resistances","Resist"],["immunities","Immune"],["vulnerabilities","Vulnerable"],["senses","Senses"],["languages","Languages"]].forEach(function(p){var tk={Resist:"resist",Immune:"immune",Vulnerable:"vulnerable"}[p[1]];if(m[p[0]])meta.push((tk?bxTermLabel(tk,p[1]):"<b>"+p[1]+"</b>")+" "+bxGloss(bxEsc(m[p[0]])))});
   meta.push(bxTermLabel("cr","Challenge Rating")+" "+bxCrLabel(m.cr_numeric)+" ("+(m.xp!=null?Number(m.xp).toLocaleString():"—")+" XP)");meta.push(bxTermLabel("pb","Proficiency Bonus")+" +"+(m.proficiency_bonus||"—"));
   var fav=bxFavs.has(m.slug),inTray=bxTrayCount(m.slug);
+  var copyBtn='<button type="button" class="bx-act-btn" id="bx-copy-link">Copy link</button>',copyNote='<span class="bx-tray-note" id="bx-copy-note" aria-live="polite"></span>';
   var actions='<div class="bx-panel-actions">'+
     '<button type="button" class="bx-act-btn" id="bx-fav-btn" aria-pressed="'+(fav?"true":"false")+'">'+(fav?"★ Favorite":"☆ Add to favorites")+"</button>"+
     '<span class="bx-tray-ctl"><button type="button" class="bx-act-btn" id="bx-tray-add">+ Add to encounter tray</button>'+
       (inTray?'<button type="button" class="bx-act-btn bx-act-small" id="bx-tray-minus" aria-label="Remove one from the tray">−</button><span class="bx-tray-note">In tray ×'+inTray+"</span>":"")+"</span>"+
-    '<button type="button" class="bx-act-btn" id="bx-copy-link">Copy link</button><span class="bx-tray-note" id="bx-copy-note" aria-live="polite"></span>'+
-    (m.srd?'<span class="bx-srd-badge" title="In the free SRD 5.2.1">SRD</span>':"")+"</div>";
+    (m.srd?'<span class="bx-srd-badge" title="In the free SRD 5.2.1">SRD</span>':"")+"</div>"+
+    '<div class="bx-panel-actions bx-hb-actions">'+(m.custom?'<span class="bx-srd-badge bx-hb-badge">Homebrew</span>'+copyBtn+'<button type="button" class="bx-act-btn" id="bx-edit-btn">Edit</button><button type="button" class="bx-act-btn" id="bx-dup-btn">Duplicate</button><button type="button" class="bx-act-btn bx-del-btn" id="bx-del-btn">Delete</button><span class="bx-tray-note" id="bx-hb-note" role="status"></span>'+copyNote:
+      copyBtn+'<button type="button" class="bx-act-btn" id="bx-tpl-btn" title="Start a new creature from this one">Use as a template</button>'+copyNote)+"</div>";
   return'<div class="bx-panel-head"><h2>'+bxEsc(m.name)+'</h2><button type="button" class="bx-close-btn" id="bx-close-btn">Close ✕</button></div>'+
-    '<p class="bx-subtitle">'+bxEsc(tagsLine)+(m.has_lair?" · Has a Lair":"")+"</p>"+actions+
-    '<div class="bx-statline bx-mono">'+statBits.join("")+"</div>"+
+    '<p class="bx-subtitle">'+bxEsc(tagsLine)+(m.has_lair?" · Has a Lair":"")+"</p>"+actions+bxRenderStatBody(m);
+}
+function bxRenderStatBody(m,preview){
+  var habitatText=m.habitats&&m.habitats.length?m.habitats.join(", "):BX_NO_HABITAT;
+  var tagsLine=[m.size||"Varies",(m.type||"")+(m.subtype?" ("+m.subtype+")":""),m.alignment,habitatText].filter(Boolean).join(" · ");
+  var statBits=[];
+  if(m.ac!=null)statBits.push("<span>"+bxTermLabel("ac","AC")+" "+bxEsc(m.ac)+"</span>");
+  if(m.initiative)statBits.push("<span>"+bxTermLabel("initiative","Initiative")+" "+bxEsc(m.initiative)+"</span>");
+  var hpLine=(m.hp_dice||m.hp!=null)?'<div class="bx-hp-line bx-mono">'+bxTermLabel("hp","HP")+" "+(m.hp_dice?'<span title="Roll this for the creature\'s hit points">'+bxEsc(m.hp_dice)+"</span>"+(m.hp!=null?' <span class="bx-hp-avg">(Average HP '+bxEsc(m.hp)+")</span>":""):'<span class="bx-hp-avg">Average HP '+bxEsc(m.hp)+"</span>")+"</div>":"";
+  var meta=[];
+  [["skills","Skills"],["weapons","Weapons"],["armor","Armor"],["gear","Gear"],["resistances","Resist"],["immunities","Immune"],["vulnerabilities","Vulnerable"],["senses","Senses"],["languages","Languages"]].forEach(function(p){var tk={Resist:"resist",Immune:"immune",Vulnerable:"vulnerable"}[p[1]];if(m[p[0]])meta.push((tk?bxTermLabel(tk,p[1]):"<b>"+p[1]+"</b>")+" "+bxGloss(bxEsc(m[p[0]])))});
+  meta.push(bxTermLabel("cr","Challenge Rating")+" "+bxCrLabel(m.cr_numeric)+" ("+(m.xp!=null?Number(m.xp).toLocaleString():"—")+" XP)");meta.push(bxTermLabel("pb","Proficiency Bonus")+" +"+(m.proficiency_bonus||"—"));
+  return(preview?'<p class="bx-subtitle">'+bxEsc(tagsLine)+(m.has_lair?" · Has a Lair":"")+"</p>":"")+
+    '<div class="bx-statline bx-mono">'+statBits.join("")+"</div>"+hpLine+
     (m.speed?'<div class="bx-speed-line bx-mono"><b>Speed</b> '+bxGloss(bxEsc(String(m.speed).replace(/(\d+ ft)(?!\.)/g,"$1.")))+"</div>":"")+
     bxRenderAbilityTable(m)+
     '<div class="bx-meta-line">'+meta.map(function(b){return'<div class="bx-meta-row">'+b+"</div>"}).join("")+"</div>"+
-    '<p class="bx-gloss-hint">Tap any <span class="bx-term">underlined term</span> for a plain-English explanation.</p>'+
     bxRenderSections(m)+
     '<div class="bx-source-line">Source: '+bxEsc(m.source||"")+"</div>"+
-    bxRenderOtherVersions(m);
+    (preview?"":bxRenderOtherVersions(m))+
+    '<p class="bx-gloss-hint">Tap any <span class="bx-term">underlined term</span> for a plain-English explanation.</p>';
 }
 function bxSyncFilterToggle(n){
   var ft=document.getElementById("bx-filter-toggle"),aside=document.getElementById("bx-filters"),done=document.getElementById("bx-filter-done");if(!ft||!aside)return;
@@ -1113,7 +1229,7 @@ function bxRenderGrid(){
   var grid=document.getElementById("bx-grid"),empty=document.getElementById("bx-empty"),count=document.getElementById("bx-count");
   var filtered=bestiaryData.filter(bxMatches),idx=bxIndex,st=bxState;
   var byName=function(a,b){return a.name.localeCompare(b.name)};
-  var cmp={"cr":function(a,b){return idx.order[a.slug]-idx.order[b.slug]},
+  var cmp={"cr":function(a,b){return bxCrNum(a)-bxCrNum(b)||idx.order[a.slug]-idx.order[b.slug]},
     "cr-desc":function(a,b){return bxCrNum(b)-bxCrNum(a)||byName(a,b)},
     "name":byName,
     "type":function(a,b){return String(a.base_type||"").localeCompare(String(b.base_type||""))||bxCrNum(a)-bxCrNum(b)||byName(a,b)}}[st.sort]||function(a,b){return idx.order[a.slug]-idx.order[b.slug]};
@@ -1128,8 +1244,8 @@ function bxRenderGrid(){
     var habitats=m.habitats&&m.habitats.length?m.habitats.join(", "):BX_NO_HABITAT;
     var flag=bxFavs.has(m.slug)?'<span class="bx-fav-mark" title="Favorite" aria-label="Favorite">★</span>':"";
     return'<button type="button" class="bx-card" data-bx-open="'+bxEsc(m.slug)+'"><div class="bx-row1"><span class="bx-name-wrap"><span class="bx-name">'+bxEsc(m.name)+"</span>"+flag+
-      '</span></div>'+
-      '<div class="bx-meta">'+bxEsc(m.base_type)+" · "+bxEsc(bxSizeLabel(m))+(m.srd?' <span class="bx-srd-badge" title="In the free SRD 5.2.1">SRD</span>':"")+'<span class="bx-cr-badge" style="background:'+(BX_TIER_COLOR[m.cr_tier]||"var(--bx-accent)")+'">Challenge Rating '+bxCrLabel(m.cr_numeric)+'</span></div><div class="bx-habitats">'+bxEsc(habitats)+"</div></button>";
+      '</span>'+(m.srd?'<span class="bx-srd-badge" title="In the free SRD 5.2.1">SRD</span>':"")+(m.custom?'<span class="bx-srd-badge bx-hb-badge" title="A creature you made">Homebrew</span>':"")+'</div>'+
+      '<div class="bx-meta">'+bxEsc(m.base_type)+" · "+bxEsc(bxSizeLabel(m))+'<span class="bx-cr-badge" style="background:'+(BX_TIER_COLOR[m.cr_tier]||"var(--bx-accent)")+'" title="Challenge Rating">CR '+bxCrLabel(m.cr_numeric)+'</span></div><div class="bx-habitats">'+bxEsc(habitats)+"</div></button>";
   }).join("");
 }
 function bxSyncCr(){
@@ -1150,6 +1266,17 @@ function bxWirePanel(m,keepScroll){
   });
   document.getElementById("bx-tray-add").addEventListener("click",function(){bxTrayAdd(m.slug,1);bxWirePanel(m,!0);bxUpdateTrayBtn()});
   var minus=document.getElementById("bx-tray-minus");minus&&minus.addEventListener("click",function(){bxTrayAdd(m.slug,-1);bxWirePanel(m,!0);bxUpdateTrayBtn()});
+  var eb=document.getElementById("bx-edit-btn"),db=document.getElementById("bx-dup-btn"),xb=document.getElementById("bx-del-btn"),tb=document.getElementById("bx-tpl-btn");
+  var cust=m.custom&&bxCustom.find(function(c){return"custom-"+c.id===m.slug});
+  eb&&cust&&eb.addEventListener("click",function(){bxBldOpen(bxClone(cust.draft),cust.id)});
+  db&&cust&&db.addEventListener("click",function(){var d=bxClone(cust.draft);d.name=d.name+" (copy)";bxBldOpen(d,null);bxState.builder.dirty=!0});
+  tb&&tb.addEventListener("click",function(){var d=bxDraftFromRecord(m);d.name=m.name+" (copy)";bxBldOpen(d,null);bxState.builder.dirty=!0;bxState.builder.msg="Copied "+m.name+". Rename it, then change whatever you like.";bxBldRender()});
+  xb&&cust&&xb.addEventListener("click",async function(){
+    if(xb.getAttribute("data-armed")!=="1"){xb.setAttribute("data-armed","1");xb.textContent="Tap again to delete for good";return}
+    xb.disabled=!0;var err=await bxCustomRemove(cust.id),note=document.getElementById("bx-hb-note");
+    if(err){note&&(note.textContent=err);xb.disabled=!1;return}
+    bxCloseDetail();bxRenderGrid();bxUpdateTrayBtn();
+  });
   document.getElementById("bx-copy-link").addEventListener("click",function(){
     var url=location.href.split("#")[0]+"#bestiary/"+encodeURIComponent(m.slug),note=document.getElementById("bx-copy-note");
     var done=function(ok){note&&(note.textContent=ok?"Link copied":url)};
@@ -1170,7 +1297,18 @@ function bxCloseDetail(fromHash){
     try{if(bxPushedSlug){bxPushedSlug=!1;history.back()}else history.replaceState(null,"","#bestiary")}catch(e){}
   }
 }
-function bxUpdateTrayBtn(){var b=document.getElementById("bx-tray-btn");b&&(b.textContent="Encounter tray ("+bxTrayTotal()+")")}
+var bxTrayIO=null,bxTrayBtnOff=!1;
+function bxUpdateTrayBtn(){var n=bxTrayTotal(),b=document.getElementById("bx-tray-btn");b&&(b.textContent="Encounter tray ("+n+")");
+  var f=document.getElementById("bx-tray-float");if(f){f.textContent="Encounter tray ("+n+")";f.hidden=!(n>0&&bxTrayBtnOff)}}
+function bxWireTrayFloat(){
+  if(bxTrayIO){try{bxTrayIO.disconnect()}catch(e){}bxTrayIO=null}
+  bxTrayBtnOff=!1;
+  var b=document.getElementById("bx-tray-btn"),f=document.getElementById("bx-tray-float");if(!b||!f)return;
+  f.addEventListener("click",function(){bxSetTrayOpen(!0)});
+  if(typeof IntersectionObserver!=="function"){bxUpdateTrayBtn();return}
+  bxTrayIO=new IntersectionObserver(function(es){var e=es[es.length-1];bxTrayBtnOff=!e.isIntersecting;bxUpdateTrayBtn()},{threshold:0});
+  bxTrayIO.observe(b);bxUpdateTrayBtn();
+}
 function bxRenderTray(){
   var list=document.getElementById("bx-tray-list");if(!list)return;
   var t=bxTray(),idx=bxIndex;
@@ -1214,7 +1352,10 @@ function bxMount(){
     sortSel.addEventListener("change",function(){st.sort=sortSel.value;bxRenderGrid()})}
   var textCb=document.getElementById("bx-text-search");
   if(textCb){textCb.checked=!!st.textSearch;textCb.addEventListener("change",function(){st.textSearch=textCb.checked;bxRenderGrid()})}
-  var trayBtn=document.getElementById("bx-tray-btn");trayBtn&&trayBtn.addEventListener("click",function(){bxSetTrayOpen(!0)});
+  var trayBtn=document.getElementById("bx-tray-btn");trayBtn&&trayBtn.addEventListener("click",function(){bxSetTrayOpen(!0)});bxWireTrayFloat();
+  var createBtn=document.getElementById("bx-create-btn");createBtn&&createBtn.addEventListener("click",function(){bxBldOpen(null,null)});
+  bxBldWire();
+  var imp=document.getElementById("bx-import-btn");imp&&imp.addEventListener("click",async function(){imp.disabled=!0;var msg=await bxCustomImportLocal(),n=document.getElementById("bx-import-note");n&&(n.textContent=msg);bxRenderGrid();setTimeout(function(){renderPreserveScroll()},1600)});
   bxUpdateTrayBtn();
   var trayOv=document.getElementById("bx-tray-overlay");
   if(trayOv){trayOv.addEventListener("click",function(e){e.target===trayOv&&bxSetTrayOpen(!1)});
@@ -1241,8 +1382,9 @@ function bxMount(){
   document.getElementById("bx-help-btn").addEventListener("click",function(){bxSetGuide(!0)});
   document.getElementById("bx-guide-close-btn").addEventListener("click",function(){bxSetGuide(!1)});
   guide.addEventListener("click",function(e){e.target===guide&&bxSetGuide(!1)});
+  var tourBtn=document.getElementById("bx-tour-start");tourBtn&&tourBtn.addEventListener("click",function(){st.guideOpen=!1;bxSetGuide(!1);bxTourStart()});
   if(!bxEscWired){bxEscWired=!0;document.addEventListener("keydown",function(e){
-    if(e.key!=="Escape"||currentView!=="bestiary"||!bxState)return;
+    if(e.key!=="Escape"||currentView!=="bestiary"||!bxState||bxState.builder)return;
     bxState.trayOpen?bxSetTrayOpen(!1):bxState.guideOpen?bxSetGuide(!1):bxCloseDetail();
   })}
   if(!bxHashWired){bxHashWired=!0;window.addEventListener("hashchange",function(){
@@ -1257,18 +1399,99 @@ function bxMount(){
   bxSetGuide(!!st.guideOpen);
   bxSetTrayOpen(!!st.trayOpen);
   st.openSlug&&bxOpenDetail(st.openSlug,hashSlug===st.openSlug);
+  st.builder?bxBldShow():document.body.classList.remove("bx-bld-lock");
+  if(!bxTour&&!bxTourSeen()&&!st.openSlug&&!st.builder&&!st.guideOpen&&!st.trayOpen)bxTour={step:0,opened:!1};
+  bxTour&&bxTourRender();
+}
+/* ---------- First-visit walkthrough tour (v519) ---------- */
+var BX_TOUR_KEY="cc-bx-tour-seen-v1",bxTour=null,bxTourTimer=null,bxTourKeysWired=!1;
+var BX_TOUR=[
+  {t:"Welcome to the Beastiary Codex",b:"Every creature from the 2024 Monster Manual, with the rules math done for you. This quick tour shows you around. It takes about a minute."},
+  {t:"Search",sel:"#bx-search-wrap",b:"Type a name to find a creature. With “Search stat-block text” ticked, it also searches abilities, senses and languages, so “fire breath” or “telepathy” works too."},
+  {t:"Filters",sel:["#bx-filter-toggle","#bx-filters"],b:"Narrow the list by Challenge Rating, features (like Flies or Spellcaster), damage type, size, type, habitat and alignment. On a phone, tap Filters to open them."},
+  {t:"Sort",sel:"#bx-sort",b:"Sort by Challenge Rating, name or type. The number beside it shows how many creatures match."},
+  {t:"Creature cards",sel:"#bx-grid > .bx-card:first-child",b:"Each card shows the creature’s type, size, habitats and CR (Challenge Rating: how tough it is). The color shows its tier. SRD marks creatures from the free rules. Tap a card to open its stat block."},
+  {t:"Reading a stat block",sel:"#bx-panel",open:1,b:"Everything about the creature: AC, HP (the dice to roll, with the average beside it), speed, ability scores, traits and actions. Tap any underlined word for a plain-English explanation."},
+  {t:"Creature buttons",sel:"#bx-panel .bx-panel-actions",open:1,b:"Save it to your favorites, add it to your encounter tray (tap again to add more than one), copy a link to share it, or use it as a template for a creature of your own."},
+  {t:"Encounter tray",sel:"#bx-tray-btn",b:"Holds the creatures you’ve added and their total XP. When you scroll down, a tray button follows you in the corner. DMs: in the Combat Tracker, Pick from Beastiary can add the whole tray at once."},
+  {t:"Create a creature",sel:"#bx-create-btn",b:"Build your own creature. Proficiency Bonus, XP, saves and attack bonuses are worked out for you. Only you can see your creatures, and a DM can add them to the Combat Tracker like any other."},
+  {t:"Need help later?",sel:"#bx-help-btn",b:"Tap ? anytime for the full guide. You can replay this tour from there."}
+];
+function bxTourSeen(){try{return localStorage.getItem(BX_TOUR_KEY)==="1"}catch(e){return!0}}
+function bxTourStart(){bxTour={step:0,opened:!1};bxSetGuide&&bxSetGuide(!1);bxTourRender()}
+function bxTourEnd(){
+  try{localStorage.setItem(BX_TOUR_KEY,"1")}catch(e){}
+  var t=bxTour;bxTour=null;if(t&&t.opened)bxCloseDetail(!0);
+  bxTourTimer&&(clearInterval(bxTourTimer),bxTourTimer=null);
+  var el=document.getElementById("bx-tour");el&&el.remove();
+  var h=document.getElementById("bx-help-btn");try{h&&h.focus({preventScroll:!0})}catch(e){}
+}
+function bxTourGo(n){if(!bxTour)return;if(n>=BX_TOUR.length)return bxTourEnd();bxTour.step=Math.max(0,n);bxTourRender()}
+function bxTourTarget(s){
+  var sels=[].concat(s.sel||[]);
+  for(var i=0;i<sels.length;i++){var list=[].slice.call(document.querySelectorAll(sels[i])).filter(function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0});if(list.length)return list}
+  return null}
+function bxTourRender(){
+  var root=document.getElementById("bx-root");if(!bxTour||!root||!bestiaryData)return;
+  var s=BX_TOUR[bxTour.step],n=BX_TOUR.length,last=bxTour.step===n-1;
+  /* open a creature for the stat-block steps, close it again afterwards */
+  if(s.open){if(!bxState.openSlug){var pick=bxIndex.bySlug.wolf?"wolf":(document.querySelector("#bx-grid [data-bx-open]")||{getAttribute:function(){return null}}).getAttribute("data-bx-open");pick&&(bxOpenDetail(pick,!0),bxTour.opened=!0)}
+    var p=document.getElementById("bx-panel");p&&(p.scrollTop=0)}
+  else if(bxTour.opened){bxTour.opened=!1;bxCloseDetail(!0)}
+  var el=document.getElementById("bx-tour");
+  if(!el){el=document.createElement("div");el.id="bx-tour";el.className="bx-tour";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","bx-tour-title");root.appendChild(el)}
+  el.innerHTML='<div class="bx-tour-hole" id="bx-tour-hole" hidden></div><div class="bx-tour-card" id="bx-tour-card">'+
+    '<div class="bx-tour-step">Step '+(bxTour.step+1)+" of "+n+'</div><h2 id="bx-tour-title">'+bxEsc(s.t)+"</h2><p>"+bxEsc(s.b)+"</p>"+
+    '<div class="bx-tour-btns"><button type="button" class="bx-act-btn" id="bx-tour-skip">'+(last?"Close":"Skip tour")+"</button>"+
+    (bxTour.step>0?'<button type="button" class="bx-act-btn" id="bx-tour-back">← Back</button>':"")+
+    '<button type="button" class="bx-tour-next" id="bx-tour-next">'+(last?"Got it!":"Next →")+"</button></div></div>";
+  document.getElementById("bx-tour-skip").addEventListener("click",bxTourEnd);
+  var bk=document.getElementById("bx-tour-back");bk&&bk.addEventListener("click",function(){bxTourGo(bxTour.step-1)});
+  document.getElementById("bx-tour-next").addEventListener("click",function(){bxTourGo(bxTour.step+1)});
+  var tg=bxTourTarget(s);
+  if(tg){var r=tg[0].getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)try{tg[0].scrollIntoView({block:r.height>innerHeight*.7?"start":"center"})}catch(e){tg[0].scrollIntoView()}}
+  bxTourPlace();
+  try{document.getElementById("bx-tour-next").focus({preventScroll:!0})}catch(e){}
+  if(!bxTourTimer)bxTourTimer=setInterval(function(){if(!document.getElementById("bx-tour")){clearInterval(bxTourTimer);bxTourTimer=null;return}bxTourPlace()},400);
+  if(!bxTourKeysWired){bxTourKeysWired=!0;
+    document.addEventListener("keydown",function(e){if(!bxTour||!document.getElementById("bx-tour"))return;
+      if(e.key==="Escape"){e.stopImmediatePropagation();bxTourEnd()}
+      else if(e.key==="ArrowRight"){e.preventDefault();bxTourGo(bxTour.step+1)}
+      else if(e.key==="ArrowLeft"){e.preventDefault();bxTourGo(bxTour.step-1)}},!0);
+    window.addEventListener("resize",function(){bxTour&&bxTourPlace()});
+    window.addEventListener("scroll",function(){bxTour&&bxTourPlace()},!0)}
+}
+function bxTourPlace(){
+  var el=document.getElementById("bx-tour");if(!el||!bxTour)return;
+  var s=BX_TOUR[bxTour.step],hole=document.getElementById("bx-tour-hole"),card=document.getElementById("bx-tour-card"),tg=bxTourTarget(s);
+  var W=innerWidth,H=innerHeight,cw=card.offsetWidth,ch=card.offsetHeight,gap=12,x,y;
+  if(!tg){hole.hidden=!0;el.classList.add("bx-tour-dim");x=(W-cw)/2;y=Math.max(16,(H-ch)/2)}
+  else{
+    el.classList.remove("bx-tour-dim");
+    var L=1e9,T=1e9,R=-1e9,B=-1e9;tg.forEach(function(e){var r=e.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)});
+    var pad=6;L=Math.max(4,L-pad);T=Math.max(4,T-pad);R=Math.min(W-4,R+pad);B=Math.min(H-4,B+pad);
+    hole.hidden=!1;hole.style.left=L+"px";hole.style.top=T+"px";hole.style.width=Math.max(0,R-L)+"px";hole.style.height=Math.max(0,B-T)+"px";
+    var clampX=function(v){return Math.min(Math.max(16,v),W-cw-16)},clampY=function(v){return Math.min(Math.max(16,v),H-ch-16)};
+    if(H-B>=ch+gap+16){x=clampX(L);y=B+gap}
+    else if(T>=ch+gap+16){x=clampX(L);y=T-gap-ch}
+    else if(L>=cw+gap+16){x=L-gap-cw;y=clampY(T)}
+    else if(W-R>=cw+gap+16){x=R+gap;y=clampY(T)}
+    else{x=(W-cw)/2;y=H-ch-16}
+  }
+  card.style.left=Math.round(x)+"px";card.style.top=Math.round(y)+"px";
 }
 function renderBestiaryPage(){
   var top='<div class="bx-topbar"><h1>Beastiary Codex</h1>'+
     (bestiaryData?'<div class="bx-search" id="bx-search-wrap"><input id="bx-search" type="text" placeholder="Search creatures…" autocomplete="off"><button type="button" class="bx-search-clear" id="bx-search-clear" aria-label="Clear search">✕</button></div>'+
       '<label class="bx-text-toggle"><input type="checkbox" id="bx-text-search"> Search stat-block text</label>'+
       '<select id="bx-sort" class="bx-sort" aria-label="Sort creatures"></select><button type="button" class="bx-tray-btn bx-filter-toggle" id="bx-filter-toggle" aria-expanded="false" aria-controls="bx-filters">Filters</button>'+
-      '<div class="bx-count bx-mono" id="bx-count"></div><button type="button" class="bx-tray-btn" id="bx-tray-btn">Encounter tray (0)</button><button type="button" class="bx-help-btn" id="bx-help-btn" aria-label="How to use the Beastiary Codex">?</button>':"")+
+      '<div class="bx-count bx-mono" id="bx-count"></div><button type="button" class="bx-help-btn" id="bx-help-btn" aria-label="How to use the Beastiary Codex">?</button><div class="bx-topbar-row2"><button type="button" class="bx-tray-btn bx-create-btn" id="bx-create-btn">+ Create creature</button><button type="button" class="bx-tray-btn" id="bx-tray-btn">Encounter tray (0)</button></div>':"")+
     '</div>';
   if(!bestiaryData)return'<div id="bx-root">'+top+'<div class="bx-loading">'+(bestiaryLoadError?bxEsc(bestiaryLoadError)+'<div style="margin-top:12px;"><button class="small" id="btn-retry-bestiary">Retry</button></div>':"Loading the 2024 Monster Manual…")+"</div></div>"+renderToast();
   return'<div id="bx-root">'+top+
+    '<button type="button" class="bx-tray-float" id="bx-tray-float" hidden aria-label="Open the encounter tray">Encounter tray (0)</button>'+
     '<div class="bx-guide-overlay" id="bx-guide-overlay" hidden><div class="bx-guide-modal" role="dialog" aria-modal="true" aria-label="Beastiary Codex guide">'+
-      '<button type="button" class="bx-close-btn" id="bx-guide-close-btn">Close ✕</button><h2>Using the Beastiary Codex</h2><p>A quick tour of how to find and read a stat block.</p>'+
+      '<button type="button" class="bx-close-btn" id="bx-guide-close-btn">Close ✕</button><h2>Using the Beastiary Codex</h2><p>A quick tour of how to find and read a stat block.</p><button type="button" class="bx-act-btn bx-guide-tour" id="bx-tour-start">▶ Take the walkthrough tour</button>'+
       "<h3>Search &amp; filters</h3><ul>"+
         "<li><b>Search</b> matches creature names as you type. With <b>Search stat-block text</b> ticked it also matches traits, actions, senses, languages and defenses (try \"fire breath\" or \"telepathy\"); creatures whose <i>name</i> matches are listed first. The ✕ clears it.</li>"+
         "<li><b>Sort</b> by Challenge Rating (either direction), name, or type.</li>"+
@@ -1289,7 +1512,13 @@ function renderBestiaryPage(){
       "<h3>Using a creature in an encounter</h3><ul>"+
         "<li>While browsing, use <b>+ Add to encounter tray</b> on any stat block (as many times as you need copies). <b>Encounter tray</b> at the top lists them with a running XP total.</li>"+
         "<li>On the Dungeon Master page, <b>Pick from Beastiary</b> (Encounter Library, Combat Tracker or Enemy Tracker) shows your tray at the top: <b>Add all</b> adds every creature with its full stat block, numbering copies (Goblin Warrior 1, 2, 3…), then empties the tray.</li></ul>"+
-    "</div></div>"+
+      "<h3>Creating your own creatures</h3><ul>"+
+        "<li><b>+ Create creature</b> opens the builder. Fill in scores, Challenge Rating, attacks and saving throw effects; it works out modifiers, saves, Proficiency Bonus, XP, Hit Points, Passive Perception and every attack and DC line for you, with a live preview.</li>"+
+        "<li>Start blank, or copy any creature (<b>Use as a template</b> on its stat block, or the Copy box in the builder) and change it.</li>"+
+        "<li>Your creatures carry a <b>Homebrew</b> badge, have their own <b>Homebrew</b> filter chip, and open with <b>Edit</b>, <b>Duplicate</b> and <b>Delete</b>. They show up in <b>Pick from Beastiary</b> on the Dungeon Master page and roll in the Combat Tracker like any book creature.</li>"+
+        "<li>Signed in, they're saved to your account and follow you to every device. Signed out, they're kept in this browser only.</li>"+
+        "<li>The builder also shows the Challenge Rating the DMG's stats table would suggest for the numbers you entered, as a guide.</li></ul>"+
+    "</div></div>"+bxImportBanner()+
     '<div class="bx-layout"><aside class="bx-filters" id="bx-filters">'+
       '<div><h3>Challenge Rating</h3><div class="bx-cr-range"><div class="bx-cr-slider"><div class="bx-track"></div><div class="bx-track-fill" id="bx-cr-track-fill"></div>'+
         '<input type="range" id="bx-cr-min" aria-label="Minimum CR"><input type="range" id="bx-cr-max" aria-label="Maximum CR"></div>'+
@@ -1303,6 +1532,7 @@ function renderBestiaryPage(){
       '<button type="button" class="bx-reset-btn" id="bx-reset">Clear all filters</button><button type="button" class="bx-filter-done" id="bx-filter-done">Show creatures</button>'+
     '</aside><main class="bx-results"><div class="bx-grid" id="bx-grid"></div><div class="bx-empty" id="bx-empty" hidden>No creatures match these filters.</div></main></div>'+
     '<div class="bx-overlay" id="bx-overlay" hidden><div class="bx-panel" id="bx-panel" role="dialog" aria-modal="true"></div></div>'+
+    '<div class="bx-bld-overlay" id="bx-bld-overlay" hidden><div class="bx-bld" id="bx-bld" role="dialog" aria-modal="true" aria-label="Create a creature"></div></div>'+
     '<div class="bx-guide-overlay" id="bx-tray-overlay" hidden><div class="bx-guide-modal" role="dialog" aria-modal="true" aria-label="Encounter tray">'+
       '<button type="button" class="bx-close-btn" id="bx-tray-close-btn">Close ✕</button><h2>Encounter tray</h2>'+
       '<p>Creatures you are lining up for an encounter. On the Dungeon Master page, <b>Pick from Beastiary</b> shows this tray with an <b>Add all</b> button.</p>'+
@@ -1316,8 +1546,403 @@ function wireBestiaryPageEvents(){
   // Arriving straight at #bestiary (refresh, bookmark, back/forward) never went through goToBestiary(),
   // so nothing had started the fetch and the page sat on "Loading…" forever. Start it here if needed.
   if(!bestiaryData&&!bestiaryLoadError&&!bestiaryLoadPromise)ensureBestiaryLoaded();
+  if(bxOfficial)bxCustomEnsure();
   bestiaryData&&bxMount();
 }
+/* ===== Beastiary: Create a creature (v513) =====
+   Custom creatures live in bxCustom as {id, draft, record, updated}. `draft` is the builder's form state
+   (so editing round-trips exactly); `record` is a monsters.json-shaped stat block the Codex, the
+   Pick from Beastiary list and the Combat Tracker all read like any book creature (slug "custom-<id>").
+   Signed in: Supabase table custom_creatures (owner-only RLS, SQL #21) plus a read-only offline cache.
+   Signed out: this browser's localStorage. bestiaryData = official monsters + custom records. */
+var BX_CUSTOM_KEY="cc-bx-custom-creatures",BX_CUSTOM_CACHE="cc-bx-custom-cache-";
+var bxCustom=[],bxOfficial=null,bxCustomCloudErr="",bxCustomLoadedFor=null,bxCustomLoading=null;
+var BX_CR_LIST=["0","1/8","1/4","1/2"].concat(Array.from({length:30},function(_,i){return String(i+1)}));
+var BX_XP_BY_CR={"0":10,"1/8":25,"1/4":50,"1/2":100,"1":200,"2":450,"3":700,"4":1100,"5":1800,"6":2300,"7":2900,"8":3900,"9":5000,"10":5900,"11":7200,"12":8400,"13":10000,"14":11500,"15":13000,"16":15000,"17":18000,"18":20000,"19":22000,"20":25000,"21":33000,"22":41000,"23":50000,"24":62000,"25":75000,"26":90000,"27":105000,"28":120000,"29":135000,"30":155000};
+var BX_DIE_BY_SIZE={Tiny:4,Small:6,Medium:8,Large:10,Huge:12,Gargantuan:20};
+var BX_ABILS=["str","dex","con","int","wis","cha"];
+var BX_ABIL_NAME={str:"Strength",dex:"Dexterity",con:"Constitution",int:"Intelligence",wis:"Wisdom",cha:"Charisma"};
+var BX_SKILLS=[["Acrobatics","dex"],["Animal Handling","wis"],["Arcana","int"],["Athletics","str"],["Deception","cha"],["History","int"],["Insight","wis"],["Intimidation","cha"],["Investigation","int"],["Medicine","wis"],["Nature","int"],["Perception","wis"],["Performance","cha"],["Persuasion","cha"],["Religion","int"],["Sleight of Hand","dex"],["Stealth","dex"],["Survival","wis"]];
+var BX_DMG_LIST=["Acid","Bludgeoning","Cold","Fire","Force","Lightning","Necrotic","Piercing","Poison","Psychic","Radiant","Slashing","Thunder"];
+var BX_COND_LIST=["Blinded","Charmed","Deafened","Exhaustion","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious"];
+var BX_USES=[["","Always"],["r56","Recharge 5–6"],["r6","Recharge 6"],["r46","Recharge 4–6"],["d1","1/Day"],["d2","2/Day"],["d3","3/Day"],["custom","Custom…"]];
+var BX_USE_TEXT={r56:"Recharge 5–6",r6:"Recharge 6",r46:"Recharge 4–6",d1:"1/Day",d2:"2/Day",d3:"3/Day"};
+var BX_SECTIONS=[["traits","Traits"],["actions","Actions"],["bonus","Bonus Actions"],["reactions","Reactions"]];
+var BX_COMMON_TRAITS=[
+  ["Legendary Resistance","d3","If {n} fails a saving throw, it can choose to succeed instead."],
+  ["Magic Resistance","","{N} has Advantage on saving throws against spells and other magical effects."],
+  ["Pack Tactics","","{N} has Advantage on an attack roll against a creature if at least one of {n}'s allies is within 5 feet of the creature and the ally doesn't have the Incapacitated condition."],
+  ["Amphibious","","{N} can breathe air and water."],
+  ["Spider Climb","","{N} can climb difficult surfaces, including along ceilings, without needing to make an ability check."],
+  ["Sunlight Sensitivity","","While in sunlight, {n} has Disadvantage on ability checks and attack rolls."],
+  ["Immutable Form","","{N} can't shape-shift."],
+  ["Siege Monster","","{N} deals double damage to objects and structures."],
+  ["Regeneration","","{N} regains 10 Hit Points at the start of each of its turns. If {n} takes Acid or Fire damage, this trait doesn't function on {n}'s next turn. {N} dies only if it starts its turn with 0 Hit Points and doesn't regenerate."],
+  ["Undead Fortitude","","If damage reduces {n} to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, {n} drops to 1 Hit Point instead."]
+];
+
+/* ---------- small math helpers ---------- */
+function bxBaseType(t){t=String(t||"Monstrosity");return BX_TYPE_WORDS.find(function(w){return new RegExp("\\b"+w).test(t)})||t.split(/\s/)[0]}
+function bxCrNumOf(c){c=String(c||"0");return c.indexOf("/")>0?1/Number(c.split("/")[1]):Number(c)||0}
+function bxPbOf(n){return n<5?2:n<9?3:n<13?4:n<17?5:n<21?6:n<25?7:n<29?8:9}
+function bxTierOf(n){return n<1?"0 (minor)":n<5?"1-4 (low)":n<11?"5-10 (mid)":n<17?"11-16 (high)":"17+ (epic)"}
+function bxMd(s){return Math.floor(((parseInt(s,10)||0)-10)/2)}
+function bxAsc(n){return(n>=0?"+":"-")+Math.abs(n)}          /* data fields: "+2" / "-1" */
+function bxSg(n){return(n>=0?"+":"−")+Math.abs(n)}     /* stat-block text: "+5" / "−1" */
+function bxInt(v,def){var n=parseInt(v,10);return isNaN(n)?(def==null?0:def):n}
+function bxCap(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
+function bxClone(o){return JSON.parse(JSON.stringify(o))}
+function bxNounOf(d){var n=String(d.noun||"").trim();if(n)return n;var w=String(d.name||"creature").trim().split(/\s+/).pop().replace(/[^A-Za-z'-]/g,"").toLowerCase();return"the "+(w||"creature")}
+function bxDmgChain(parts,firstBonus){
+  return(parts||[]).filter(function(p){return p&&p.t}).map(function(p,i){
+    var n=Math.max(0,bxInt(p.n,1)),d=bxInt(p.d,6),b=i===0?firstBonus:0;
+    if(!n)return Math.max(0,b)+" "+p.t+" damage";
+    var avg=Math.max(1,Math.floor(n*(d+1)/2)+b);
+    return avg+" ("+n+"d"+d+(b?(b>0?" + ":" − ")+Math.abs(b):"")+") "+p.t+" damage";
+  }).join(" plus ");
+}
+function bxJoinExtra(base,extra){extra=String(extra||"").trim();if(!extra)return base+".";if(/^[,;]/.test(extra))return base+extra+(/[.!?)]$/.test(extra)?"":".");return base+". "+extra+(/[.!?)]$/.test(extra)?"":".")}
+
+/* ---------- draft ---------- */
+function bxBlankDraft(){return{name:"",noun:"",size:"Medium",size2:"",type:"Monstrosity",subtype:"",alignment:"Unaligned",habitats:[],cr:"1",ac:12,acNote:"",
+  hdCount:4,hdDie:0,speed:{walk:30,burrow:0,climb:0,fly:0,swim:0,hover:!1},scores:{str:10,dex:10,con:10,int:10,wis:10,cha:10},saves:{},initProf:0,skills:{},
+  resist:[],immune:[],vuln:[],condImm:[],resistOther:"",immuneOther:"",vulnOther:"",senses:{blindsight:0,darkvision:0,tremorsense:0,truesight:0},blindBeyond:!1,
+  languages:"",telepathy:0,gear:"",traits:[],actions:[],bonus:[],reactions:[],legendary:{on:!1,uses:3,entries:[]},lair:{on:!1,text:""}}}
+function bxNewEntry(kind,d){
+  var e={k:kind,name:"",use:"",useText:""};
+  if(kind==="attack"){e.name="Claw";e.atk={mode:"melee",ab:"str",hitAdj:0,reach:5,rn:30,rl:120,dmg:[{n:1,d:6,t:"Slashing"}],addMod:!0,dmgAdj:0,extra:""}}
+  else if(kind==="save"){e.name="Breath";e.use="r56";e.sv={sab:"dex",dcAb:"con",dcFix:0,area:"cone",size:15,range:60,target:"",dmg:[{n:4,d:6,t:"Fire"}],fail:"",succ:"half",succText:""}}
+  else if(kind==="spell"){e.name="Spellcasting";e.sp={ab:"cha",noMat:!0,atk:!1,atWill:"",d3:"",d2:"",d1:""}}
+  else{e.name=kind==="multi"?"Multiattack":"";e.k="text";e.text="";
+    if(kind==="multi"&&d){var atks=(d.actions||[]).filter(function(x){return x.k==="attack"&&x.name});e.text=bxCap(bxNounOf(d))+" makes two "+(atks[0]?atks[0].name:"Claw")+" attacks."}}
+  return e;
+}
+
+/* ---------- entry -> book text ---------- */
+function bxEntryCalc(e,d){
+  var pb=bxPbOf(bxCrNumOf(d.cr)),noun=bxNounOf(d),N=bxCap(noun),m={};BX_ABILS.forEach(function(a){m[a]=bxMd(d.scores[a])});
+  var head=e.name||"Unnamed";var useT=e.use==="custom"?String(e.useText||"").trim():BX_USE_TEXT[e.use]||"";if(useT)head+=" ("+useT+")";
+  var body="",summary="";
+  if(e.k==="attack"&&e.atk){var a=e.atk,hit=m[a.ab]+pb+bxInt(a.hitAdj),reach=bxInt(a.reach,5),rn=bxInt(a.rn,30),rl=bxInt(a.rl,0);
+    var lead=a.mode==="ranged"?"Ranged Attack Roll: "+bxSg(hit)+", range "+rn+(rl?"/"+rl:"")+" ft.":a.mode==="both"?"Melee or Ranged Attack Roll: "+bxSg(hit)+", reach "+reach+" ft. or range "+rn+(rl?"/"+rl:"")+" ft.":"Melee Attack Roll: "+bxSg(hit)+", reach "+reach+" ft.";
+    var fb=(a.addMod?m[a.ab]:0)+bxInt(a.dmgAdj),chain=bxDmgChain(a.dmg,fb);
+    body=bxJoinExtra(lead+" Hit: "+(chain||"0 damage"),a.extra);summary=bxSg(hit)+" to hit · "+(chain||"no damage set");}
+  else if(e.k==="save"&&e.sv){var s=e.sv,dc=bxInt(s.dcFix)>0?bxInt(s.dcFix):8+pb+m[s.dcAb||"con"],sz=bxInt(s.size,15),rg=bxInt(s.range,60),tgt;
+    tgt=s.area==="cone"?"each creature in a "+sz+"-foot Cone":s.area==="line"?"each creature in a "+sz+"-foot-long, 5-foot-wide Line":s.area==="sphere"?"each creature in a "+sz+"-foot-radius Sphere centered on a point "+noun+" can see within "+rg+" feet":s.area==="emanation"?"each creature in a "+sz+"-foot Emanation originating from "+noun:s.area==="cube"?"each creature in a "+sz+"-foot Cube":s.area==="one"?"one creature "+noun+" can see within "+rg+" feet":String(s.target||"each creature in the area").trim().replace(/\.$/,"");
+    var ch=bxDmgChain(s.dmg,0),fail=ch?bxJoinExtra(ch,s.fail):(String(s.fail||"").trim()?bxJoinExtra("",s.fail).replace(/^\.\s*/,""):"");
+    body=BX_ABIL_NAME[s.sab]+" Saving Throw: DC "+dc+", "+tgt+"."+(fail?" Failure: "+fail:"")+(s.succ==="half"?" Success: Half damage.":s.succ==="custom"&&String(s.succText||"").trim()?" Success: "+bxJoinExtra("",s.succText).replace(/^\.\s*/,""):"");
+    summary=BX_ABIL_NAME[s.sab]+" save DC "+dc+(ch?" · "+ch:"");}
+  else if(e.k==="spell"&&e.sp){var p=e.sp,sdc=8+pb+m[p.ab],lists=[["atWill","At Will"],["d3","3/Day"],["d2","2/Day"],["d1","1/Day"]].map(function(x){var v=String(p[x[0]]||"").trim().replace(/\.$/,"");if(!v)return"";return x[1]+(x[0]!=="atWill"&&/,/.test(v.replace(/\([^)]*\)/g,""))?" Each":"")+": "+v+"."}).filter(Boolean).join(" ");
+    body=N+" casts one of the following spells, "+(p.noMat?"requiring no Material components and ":"")+"using "+BX_ABIL_NAME[p.ab]+" as the spellcasting ability (spell save DC "+sdc+(p.atk?", "+bxSg(m[p.ab]+pb)+" to hit with spell attacks":"")+"):"+(lists?" "+lists:"");
+    summary="spell save DC "+sdc;}
+  else{body=String(e.text||"").trim();summary=body.length>90?body.slice(0,90)+"…":body}
+  return{line:"- *"+head+".* "+body,summary:summary};
+}
+function bxSectionText(list,d){var t=(list||[]).filter(function(e){return e&&(e.name||e.text)}).map(function(e){return bxEntryCalc(e,d).line}).join("\n");return t||null}
+
+/* ---------- draft -> monsters.json-shaped record ---------- */
+function bxDraftToRecord(d,id){
+  var crn=bxCrNumOf(d.cr),pb=bxPbOf(crn),m={},sc={},md={},sv={};
+  BX_ABILS.forEach(function(a){var s=Math.max(1,Math.min(30,bxInt(d.scores[a],10)));m[a]=bxMd(s);sc[a]=String(s);md[a]=bxAsc(m[a]);sv[a]=bxAsc(m[a]+(d.saves[a]?pb:0))});
+  var size=d.size2&&d.size2!==d.size?d.size+" or "+d.size2:d.size,die=bxInt(d.hdDie)||BX_DIE_BY_SIZE[d.size]||8,cnt=Math.max(1,bxInt(d.hdCount,1)),con=cnt*m.con;
+  var hp=Math.max(1,Math.floor(cnt*(die+1)/2)+con);
+  var sp=d.speed||{},speed=[bxInt(sp.walk)+" ft"];
+  [["burrow","Burrow"],["climb","Climb"],["fly","Fly"],["swim","Swim"]].forEach(function(x){if(bxInt(sp[x[0]])>0)speed.push(x[1]+" "+bxInt(sp[x[0]])+" ft"+(x[0]==="fly"&&sp.hover?" (hover)":""))});
+  var skills=BX_SKILLS.filter(function(s){return d.skills[s[0]]}).map(function(s){return s[0]+" "+bxAsc(m[s[1]]+pb*bxInt(d.skills[s[0]]))}).join(", ");
+  var per=d.skills.Perception?m.wis+pb*bxInt(d.skills.Perception):m.wis;
+  var senses=[["blindsight","Blindsight"],["darkvision","Darkvision"],["tremorsense","Tremorsense"],["truesight","Truesight"]].filter(function(x){return bxInt(d.senses[x[0]])>0}).map(function(x){return x[1]+" "+bxInt(d.senses[x[0]])+" ft."+(x[0]==="blindsight"&&d.blindBeyond?" (blind beyond this radius)":"")});
+  function defs(list,other){var t=(list||[]).slice();var o=String(other||"").trim();o&&t.push(o);return t.join(", ")||null}
+  var imm=defs(d.immune,d.immuneOther),ci=(d.condImm||[]).join(", ");
+  var lang=String(d.languages||"").trim(),tele=bxInt(d.telepathy);
+  var noun=bxNounOf(d),N=bxCap(noun),leg=null;
+  if(d.legendary&&d.legendary.on){var u=Math.max(1,bxInt(d.legendary.uses,3)),ents=bxSectionText(d.legendary.entries,d);
+    leg="Legendary Action Uses: "+u+(d.lair&&d.lair.on?" ("+(u+1)+" in Lair)":"")+". Immediately after another creature's turn, "+noun+" can expend a use to take one of the following actions. "+N+" regains all expended uses at the start of each of its turns."+(ents?"\n"+ents:"")}
+  var habitats=(d.habitats||[]).filter(function(h){return h&&h!==BX_NO_HABITAT});
+  return{name:String(d.name||"Unnamed creature").trim(),slug:"custom-"+id,group:null,ocr_flag:"",part:null,page:null,size:size,type:d.type||"Monstrosity",subtype:String(d.subtype||"").trim()||null,
+    alignment:d.alignment||"Unaligned",has_lair:!!(d.lair&&d.lair.on),ac:Math.max(1,bxInt(d.ac,10)),initiative:bxAsc(m.dex+pb*bxInt(d.initProf)),hp:hp,
+    hp_dice:cnt+"d"+die+(con?(con>0?" + ":" − ")+Math.abs(con):""),speed:speed.join(", ")+(String(sp.note||"").trim()?(/^[,(;]/.test(String(sp.note).trim())?(/^\(/.test(String(sp.note).trim())?" ":""):", ")+String(sp.note).trim():""),abilities:{score:sc,mod:md,save:sv},skills:skills||null,
+    resistances:defs(d.resist,d.resistOther),immunities:imm&&ci?imm+"; "+ci:imm||ci||null,vulnerabilities:defs(d.vuln,d.vulnOther),
+    senses:(senses.length?senses.join(", ")+"; ":"")+"Passive Perception "+(10+per),languages:(lang||(tele?"":"None"))+(tele?(lang?"; ":"")+"telepathy "+tele+" ft":""),
+    cr:String(d.cr),cr_numeric:crn,xp:BX_XP_BY_CR[String(d.cr)]||0,proficiency_bonus:pb,
+    traits:bxSectionText(d.traits,d),actions:bxSectionText(d.actions,d),bonus_actions:bxSectionText(d.bonus,d),reactions:bxSectionText(d.reactions,d),legendary_actions:leg,
+    lair:d.lair&&d.lair.on&&String(d.lair.text||"").trim()?String(d.lair.text).trim():null,habitats:habitats,source:"Homebrew — made in Campaign Codex",
+    base_type:bxBaseType(d.type),cr_tier:bxTierOf(crn),armor:String(d.acNote||"").trim()||null,gear:String(d.gear||"").trim()||null,srd:!1,custom:!0};
+}
+
+/* ---------- record -> draft (copy an existing creature; lossless: an entry is only turned into
+   form fields when rebuilding it reproduces the original text exactly, otherwise it stays as text) ---------- */
+function bxParseDmgChain(t){
+  var re=/^(?:(\d+) \((\d+)d(\d+)(?: ([+−-]) (\d+))?\)|(\d+)) (Acid|Bludgeoning|Cold|Fire|Force|Lightning|Necrotic|Piercing|Poison|Psychic|Radiant|Slashing|Thunder) damage/,parts=[],bonus=0,s=t,first=!0,mm;
+  while((mm=re.exec(s))){if(mm[2])parts.push({n:+mm[2],d:+mm[3],t:mm[7]});else{if(!first)return null;parts.push({n:0,d:6,t:mm[7]});bonus=+mm[6]}
+    if(first&&mm[5])bonus=(mm[4]==="+"?1:-1)*+mm[5];if(!first&&mm[5])return null;first=!1;s=s.slice(mm[0].length);if(s.indexOf(" plus ")===0)s=s.slice(6);else break}
+  return parts.length?{parts:parts,bonus:bonus,rest:s}:null;
+}
+function bxEntryFromText(name,body,d){
+  var e={k:"text",name:name,use:"",useText:"",text:body},um=/\s*\(([^)]*)\)$/.exec(name);
+  if(um){var key=Object.keys(BX_USE_TEXT).find(function(k){return BX_USE_TEXT[k]===um[1]});e.name=name.slice(0,um.index);e.use=key||"custom";if(!key)e.useText=um[1]}
+  var pb=bxPbOf(bxCrNumOf(d.cr)),m={};BX_ABILS.forEach(function(a){m[a]=bxMd(d.scores[a])});
+  function same(x){return bxEntryCalc(x,d).line==="- *"+name+".* "+body}
+  var am=/^(Melee or Ranged|Melee|Ranged) Attack Roll: ([+−-]\d+), (?:reach (\d+) ft\.(?: or )?)?(?:range (\d+)(?:\/(\d+))? ft\.)? Hit: (.*)$/.exec(body);
+  if(am){var mode=am[1]==="Ranged"?"ranged":am[1]==="Melee"?"melee":"both",hit=+am[2].replace("−","-"),ch=bxParseDmgChain(am[6]);
+    if(ch){var order=mode==="ranged"?["dex","str","int","wis","cha","con"]:["str","dex","int","wis","cha","con"],ab=order.find(function(a){return m[a]+pb===hit})||order[0];
+      var rest=ch.rest.replace(/^\.\s*/,"").replace(/\.$/,""),x=bxClone(e);x.k="attack";
+      x.atk={mode:mode,ab:ab,hitAdj:hit-m[ab]-pb,reach:am[3]?+am[3]:5,rn:am[4]?+am[4]:30,rl:am[5]?+am[5]:0,dmg:ch.parts,addMod:!0,dmgAdj:ch.bonus-m[ab],extra:/^[,;]/.test(ch.rest)?ch.rest.replace(/\.$/,""):rest};
+      if(same(x))return x;
+      if(!ch.bonus){x.atk.addMod=!1;x.atk.dmgAdj=0;if(same(x))return x}}}
+  var sm=/^(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) Saving Throw: DC (\d+), (.+?)\. Failure: (.+?)(?: Success: (.+))?$/.exec(body);
+  if(sm){var sab=Object.keys(BX_ABIL_NAME).find(function(k){return BX_ABIL_NAME[k]===sm[1]}),dc=+sm[2],dcAb=["con","str","dex","int","wis","cha"].find(function(a){return 8+pb+m[a]===dc});
+    var y=bxClone(e);y.k="save";var fc=bxParseDmgChain(sm[4]);
+    y.sv={sab:sab,dcAb:dcAb||"con",dcFix:dcAb?0:dc,area:"custom",size:15,range:60,target:sm[3],dmg:fc?fc.parts:[],fail:fc?(/^[,;]/.test(fc.rest)?fc.rest.replace(/\.$/,""):fc.rest.replace(/^\.\s*/,"").replace(/\.$/,"")):sm[4].replace(/\.$/,""),
+      succ:!sm[5]?"none":sm[5]==="Half damage."?"half":"custom",succText:sm[5]&&sm[5]!=="Half damage."?sm[5].replace(/\.$/,""):""};
+    if(fc&&fc.bonus)y=null;if(y&&same(y))return y}
+  return e;
+}
+function bxEntriesFromText(t,d){
+  var out=[],lines=String(t||"").split("\n");
+  lines.forEach(function(l){var mm=/^- \*(.+?)\.\* ?([\s\S]*)$/.exec(l.trim());if(mm)out.push(bxEntryFromText(mm[1],mm[2],d));else if(l.trim()&&out.length&&out[out.length-1].k==="text")out[out.length-1].text+="\n"+l.trim()});
+  return out;
+}
+function bxDraftFromRecord(rec){
+  var d=bxBlankDraft(),n=function(v,def){return bxInt(String(v==null?"":v).replace("−","-"),def)};
+  d.name=rec.name;var sizes=String(rec.size||"Medium").split(/\s+or\s+/);d.size=BX_DIE_BY_SIZE[sizes[0]]?sizes[0]:"Medium";d.size2=sizes[1]&&BX_DIE_BY_SIZE[sizes[1]]?sizes[1]:"";
+  d.type=rec.type||rec.base_type||"Monstrosity";d.subtype=rec.subtype||"";d.alignment=rec.alignment||"Unaligned";d.habitats=(rec.habitats||[]).slice();
+  d.cr=String(rec.cr||"1");d.ac=n(rec.ac,10);d.acNote=rec.armor||"";
+  var hd=/^(\d+)d(\d+)/.exec(String(rec.hp_dice||""));if(hd){d.hdCount=+hd[1];d.hdDie=+hd[2]===BX_DIE_BY_SIZE[d.size]?0:+hd[2]}
+  var sp=String(rec.speed||""),w=/^(\d+)/.exec(sp);d.speed.walk=w?+w[1]:0;
+  sp.replace(/(Burrow|Climb|Fly|Swim) (\d+)/gi,function(_,k,v){d.speed[k.toLowerCase()]=+v;return _});d.speed.hover=/hover/i.test(sp);var regen=bxDraftToRecord(d,"x").speed;if(sp.indexOf(regen)===0&&sp.length>regen.length)d.speed.note=sp.slice(regen.length).replace(/^,\s*/,"").trim();
+  var ab=rec.abilities||{},pb=bxPbOf(bxCrNumOf(d.cr));
+  BX_ABILS.forEach(function(a){d.scores[a]=n(ab.score&&ab.score[a],10);var md=bxMd(d.scores[a]);if(n(ab.save&&ab.save[a],md)>md)d.saves[a]=!0});
+  d.initProf=Math.max(0,Math.min(2,Math.round((n(rec.initiative,bxMd(d.scores.dex))-bxMd(d.scores.dex))/pb)));
+  String(rec.skills||"").replace(/([A-Z][A-Za-z ]+?) ([+−-]\d+)/g,function(_,k,v){var s=BX_SKILLS.find(function(x){return x[0]===k.trim()});if(s)d.skills[s[0]]=Math.max(1,Math.min(2,Math.round((n(v,0)-bxMd(d.scores[s[1]]))/pb)));return _});
+  function split(v,dmgKey,otherKey,condKey){var parts=String(v||"").split(";"),other=[];parts.forEach(function(p,i){p.split(",").map(function(x){return x.trim().replace(/^and /,"")}).filter(Boolean).forEach(function(x){
+    if(BX_DMG_LIST.indexOf(x)>=0&&i===0)d[dmgKey].push(x);else if(condKey&&BX_COND_LIST.indexOf(x)>=0)d[condKey].push(x);else other.push(x)})});d[otherKey]=other.join(", ")}
+  split(rec.resistances,"resist","resistOther");split(rec.immunities,"immune","immuneOther","condImm");split(rec.vulnerabilities,"vuln","vulnOther");
+  String(rec.senses||"").replace(/(Blindsight|Darkvision|Tremorsense|Truesight) (\d+)/g,function(_,k,v){d.senses[k.toLowerCase()]=+v;return _});d.blindBeyond=/blind beyond/i.test(rec.senses||"");
+  var lg=String(rec.languages||""),tm=/;?\s*telepathy (\d+) ft\.?/i.exec(lg);if(tm){d.telepathy=+tm[1];lg=lg.replace(tm[0],"")}d.languages=lg.trim()==="None"?"":lg.trim();
+  d.gear=rec.gear||"";
+  var low=String(rec.name||"").trim().split(/\s+/).pop().toLowerCase();d.noun="the "+low;
+  var body=[rec.traits,rec.actions,rec.legendary_actions].join(" ");
+  var li2=/turn, (the [a-z][a-z' -]*?) can expend/.exec(String(rec.legendary_actions||""));if(li2)d.noun=li2[1];else{var re2=/\b[Tt]he ([a-z][a-z'-]+) (?:makes|has|can|casts|regains|uses|deals|fails|moves|emits|exhales)\b/g,g2;while((g2=re2.exec(body))){if(!/^(target|creature|attacker|ally|spell|first|same)$/.test(g2[1])){d.noun="the "+g2[1];break}}}
+  d.traits=bxEntriesFromText(rec.traits,d);d.actions=bxEntriesFromText(rec.actions,d);d.bonus=bxEntriesFromText(rec.bonus_actions,d);d.reactions=bxEntriesFromText(rec.reactions,d);
+  if(rec.legendary_actions){var lt=String(rec.legendary_actions),li=lt.search(/\n?\*\*Lair/),lair=li>=0?lt.slice(li).trim():"";if(li>=0)lt=lt.slice(0,li);
+    var um=/Legendary Action Uses: (\d+)/.exec(lt);if(/\(\d+ in Lair\)/.test(lt))d.lair.on=!0;d.legendary={on:!0,uses:um?+um[1]:3,entries:bxEntriesFromText(lt,d)};if(lair){d.lair.on=!0;d.lair.text=lair.replace(/^\*\*Lair:?\*\*:?\s*/,"")}}
+  if(rec.lair){d.lair.on=!0;d.lair.text=(d.lair.text?d.lair.text+"\n":"")+rec.lair}
+  if(rec.has_lair)d.lair.on=!0;
+  return d;
+}
+
+/* ---------- storage ---------- */
+function bxNewCustomId(){return"cr_"+Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
+function bxCustomLocal(){var v=bxLoadJSON(BX_CUSTOM_KEY,[]);return Array.isArray(v)?v.filter(function(x){return x&&x.id&&x.record&&x.draft}):[]}
+function bxCloudOn(){try{return typeof isCloudMode==="function"&&isCloudMode()&&!!supabaseClient&&!!authUser}catch(e){return!1}}
+function bxCustomPersistLocal(){if(bxCloudOn())bxSaveJSON(BX_CUSTOM_CACHE+authUser.id,bxCustom);else bxSaveJSON(BX_CUSTOM_KEY,bxCustom)}
+function bxIsMissingTable(msg){return/custom_creatures|does not exist|schema cache|relation/i.test(String(msg||""))}
+async function bxCustomLoad(){
+  bxCustomCloudErr="";
+  if(bxCloudOn()){
+    try{var r=await supabaseClient.from("custom_creatures").select("id,data").eq("user_id",authUser.id).order("updated_at",{ascending:!1});
+      if(r.error)throw r.error;
+      bxCustom=(r.data||[]).map(function(x){var o=x.data||{};return{id:x.id,draft:o.draft,record:o.record,updated:o.updated||""}}).filter(function(x){return x.record&&x.draft});
+      bxCustom.forEach(function(c){c.record.slug="custom-"+c.id});
+      bxSaveJSON(BX_CUSTOM_CACHE+authUser.id,bxCustom);
+    }catch(e){bxCustomCloudErr=e&&e.message||"offline";var c=bxLoadJSON(BX_CUSTOM_CACHE+authUser.id,[]);bxCustom=Array.isArray(c)?c:[]}
+  }else bxCustom=bxCustomLocal();
+  bxCustomMerge();
+}
+function bxCustomEnsure(){
+  var key=bxCloudOn()?authUser.id:"local";if(bxCustomLoadedFor===key)return bxCustomLoading||Promise.resolve();
+  bxCustomLoadedFor=key;
+  bxCustomLoading=bxCustomLoad().catch(function(){}).then(function(){bxCustomLoading=null;try{if(currentView==="bestiary"||(typeof bestiaryPickerState!=="undefined"&&bestiaryPickerState))renderPreserveScroll()}catch(e){}});
+  return bxCustomLoading;
+}
+function bxCustomMerge(){
+  if(!bxOfficial)return;
+  var st=bxState,old=st&&bxIndex?{min:bxIndex.crValues[st.crMinIdx],max:bxIndex.crValues[st.crMaxIdx],wasMax:st.crMaxIdx>=bxIndex.crValues.length-1,wasMin:st.crMinIdx===0}:null;
+  bestiaryData=bxOfficial.concat(bxCustom.map(function(c){return c.record}));
+  try{if(typeof crBookCache!=="undefined"&&crBookCache)Object.keys(crBookCache).forEach(function(k){/^custom-/.test(k)&&delete crBookCache[k]})}catch(e){}
+  if(st&&old){var idx=bxBuildIndex(),L=idx.crValues.length-1,a=idx.crValues.indexOf(old.min),b=idx.crValues.indexOf(old.max);
+    st.crMinIdx=old.wasMin||a<0?0:a;st.crMaxIdx=old.wasMax||b<0?L:b;if(st.crMinIdx>st.crMaxIdx)st.crMinIdx=0;}
+}
+async function bxCustomPut(item){
+  if(bxCloudOn()){
+    var payload={user_id:authUser.id,name:item.record.name,data:{draft:item.draft,record:item.record,updated:item.updated},updated_at:item.updated};
+    try{var exists=bxCustom.some(function(c){return c.id===item.id}),r=exists?await supabaseClient.from("custom_creatures").update(payload).eq("id",item.id).eq("user_id",authUser.id):await supabaseClient.from("custom_creatures").insert(Object.assign({id:item.id},payload));
+      if(r.error)return bxIsMissingTable(r.error.message)?"Your account isn't set up to store custom creatures yet. The site owner needs to run SQL #21 (custom_creatures) in Supabase.":"Couldn't save to your account: "+r.error.message}
+    catch(e){return"Couldn't reach the server, so the creature wasn't saved. Check your connection and try again."}
+  }
+  var i=bxCustom.findIndex(function(c){return c.id===item.id});i>=0?bxCustom[i]=item:bxCustom.push(item);
+  bxCustomPersistLocal();bxCustomMerge();return"";
+}
+async function bxCustomRemove(id){
+  if(bxCloudOn()){try{var r=await supabaseClient.from("custom_creatures").delete().eq("id",id).eq("user_id",authUser.id);if(r.error)return"Couldn't delete it from your account: "+r.error.message}catch(e){return"Couldn't reach the server, so nothing was deleted."}}
+  bxCustom=bxCustom.filter(function(c){return c.id!==id});bxCustomPersistLocal();bxCustomMerge();
+  var slug="custom-"+id;bxFavs.delete(slug);bxSaveFavs();bxSetTray(bxTray().filter(function(x){return x.slug!==slug}));return"";
+}
+async function bxCustomImportLocal(){
+  var local=bxCustomLocal(),moved=0,err="";
+  for(var i=0;i<local.length;i++){var it=local[i];if(bxCustom.some(function(c){return c.id===it.id})){moved++;continue}err=await bxCustomPut(it);if(err)break;moved++}
+  if(!err)bxSaveJSON(BX_CUSTOM_KEY,[]);
+  return err||moved+" creature"+(moved===1?"":"s")+" moved to your account.";
+}
+
+/* ---------- suggested Challenge Rating (DMG 2024 stats-by-CR table the DM tab already uses) ---------- */
+function bxSuggestCr(rec){
+  try{if(typeof CR_STATS_2024==="undefined"||typeof crPos!=="function"||typeof msDpr!=="function"||typeof monsterStatFromBestiary!=="function")return null;
+    var T=CR_STATS_2024,L=T.length-1,cl=function(x){return Math.max(0,Math.min(L,Math.round(x)))},st=monsterStatFromBestiary(rec);
+    var hpI=crPos(2,rec.hp),def=hpI+((parseInt(rec.ac)||10)-T[cl(hpI)][1])/2,dpr=msDpr(st);
+    if(!(dpr>0))return{cr:T[cl(def)][0],def:T[cl(def)][0],off:null,dpr:0};
+    var dI=crPos(5,dpr),bh=typeof msBestHit==="function"?msBestHit(st):null,off=dI+(bh!=null?(bh-T[cl(dI)][3])/2:0);
+    return{cr:T[cl((def+off)/2)][0],def:T[cl(def)][0],off:T[cl(off)][0],dpr:Math.round(dpr)};
+  }catch(e){return null}
+}
+
+/* ---------- builder UI ---------- */
+function bxBldOpen(draft,id){
+  if(!bxState)return;bxCloseDetail();
+  bxState.builder={draft:draft||bxBlankDraft(),id:id||null,dirty:!1,tab:"form",confirm:"",msg:"",busy:!1};
+  bxBldShow();
+}
+function bxBldShow(){var o=document.getElementById("bx-bld-overlay");if(!o||!bxState||!bxState.builder)return;o.hidden=!1;bxBldRender();document.body.classList.add("bx-bld-lock")}
+function bxBldClose(){if(bxState)bxState.builder=null;var o=document.getElementById("bx-bld-overlay");o&&(o.hidden=!0);document.body.classList.remove("bx-bld-lock")}
+function bxOpt(list,val){return list.map(function(p){var v=Array.isArray(p)?p[0]:p,l=Array.isArray(p)?p[1]:p;return'<option value="'+bxEsc(v)+'"'+(String(v)===String(val)?" selected":"")+">"+bxEsc(l)+"</option>"}).join("")}
+function bxF(path,val,type,extra){return'<input data-f="'+path+'" type="'+(type||"text")+'" value="'+bxEsc(val==null?"":val)+'"'+(type==="number"?' inputmode="numeric"':"")+(extra||"")+">"}
+function bxSel(path,list,val){return'<select data-f="'+path+'">'+bxOpt(list,val)+"</select>"}
+function bxChk(path,on,label){return'<label class="bx-bld-chk"><input type="checkbox" data-f="'+path+'"'+(on?" checked":"")+"> "+label+"</label>"}
+function bxFld(label,inner,cls,help){return'<label class="bx-bld-fld'+(cls?" "+cls:"")+'"><span>'+label+"</span>"+inner+(help?'<small>'+help+"</small>":"")+"</label>"}
+function bxChipSet(path,list,sel){return'<div class="bx-chiprow">'+list.map(function(v){return'<button type="button" class="bx-chip" data-chip="'+path+'" data-v="'+bxEsc(v)+'" aria-pressed="'+((sel||[]).indexOf(v)>=0?"true":"false")+'">'+bxEsc(v)+"</button>"}).join("")+"</div>"}
+function bxDmgRows(path,list){
+  return(list||[]).map(function(p,i){return'<div class="bx-bld-dmg">'+bxF(path+"."+i+".n",p.n,"number",' min="0" max="99" aria-label="Number of dice"')+"<b>d</b>"+bxSel(path+"."+i+".d",[4,6,8,10,12,20],p.d)+bxSel(path+"."+i+".t",BX_DMG_LIST,p.t)+
+    '<button type="button" class="bx-act-btn bx-act-small" data-act="rmdmg" data-p="'+path+'" data-i="'+i+'" aria-label="Remove this damage">✕</button></div>'}).join("")+
+    '<button type="button" class="bx-act-btn bx-act-small" data-act="adddmg" data-p="'+path+'">+ '+((list||[]).length?"Extra damage":"Damage")+"</button>";
+}
+function bxEntryHtml(sec,i,e,d,total){
+  var p=sec+"."+i,h='<div class="bx-bld-entry"><div class="bx-bld-entry-top">'+bxF(p+".name",e.name,"text",' placeholder="Name" aria-label="Name"')+
+    bxSel(p+".k",[["attack","Attack"],["save","Saving throw effect"],["spell","Spellcasting"],["text","Description"]],e.k)+bxSel(p+".use",BX_USES,e.use)+
+    (e.use==="custom"?bxF(p+".useText",e.useText,"text",' placeholder="e.g. 3/Day, or 4/Day in Lair"'):"")+
+    '<span class="bx-bld-move"><button type="button" class="bx-act-btn bx-act-small" data-act="up" data-p="'+sec+'" data-i="'+i+'"'+(i?"":" disabled")+' aria-label="Move up">↑</button><button type="button" class="bx-act-btn bx-act-small" data-act="down" data-p="'+sec+'" data-i="'+i+'"'+(i<total-1?"":" disabled")+' aria-label="Move down">↓</button><button type="button" class="bx-act-btn bx-act-small" data-act="rm" data-p="'+sec+'" data-i="'+i+'" aria-label="Remove">✕</button></span></div>';
+  if(e.k==="attack"){var a=e.atk;
+    h+='<div class="bx-bld-grid">'+bxFld("Kind",bxSel(p+".atk.mode",[["melee","Melee"],["ranged","Ranged"],["both","Melee or Ranged"]],a.mode))+bxFld("Uses",bxSel(p+".atk.ab",BX_ABILS.map(function(x){return[x,BX_ABIL_NAME[x]]}),a.ab))+
+      (a.mode!=="ranged"?bxFld("Reach (ft.)",bxF(p+".atk.reach",a.reach,"number")):"")+(a.mode!=="melee"?bxFld("Range (ft.)",'<span class="bx-bld-pair">'+bxF(p+".atk.rn",a.rn,"number",' aria-label="Normal range"')+"/"+bxF(p+".atk.rl",a.rl,"number",' aria-label="Long range"')+"</span>"):"")+
+      bxFld("Magic bonus to hit",bxF(p+".atk.hitAdj",a.hitAdj,"number"))+bxFld("Bonus damage",bxF(p+".atk.dmgAdj",a.dmgAdj,"number"))+"</div>"+
+      '<div class="bx-bld-sub"><span>Damage</span>'+bxDmgRows(p+".atk.dmg",a.dmg)+bxChk(p+".atk.addMod",a.addMod,"Add the ability modifier to the first damage")+"</div>"+
+      bxFld("On a hit, also (optional)",bxF(p+".atk.extra",a.extra,"text",' placeholder="e.g. If the target is Large or smaller, it has the Prone condition."'),"bx-bld-wide","Start with a comma to continue the damage sentence (“, and the target…”).");}
+  else if(e.k==="save"){var s=e.sv;
+    h+='<div class="bx-bld-grid">'+bxFld("Target saves with",bxSel(p+".sv.sab",BX_ABILS.map(function(x){return[x,BX_ABIL_NAME[x]]}),s.sab))+
+      bxFld("Save DC from",bxSel(p+".sv.dcAb",BX_ABILS.map(function(x){return[x,BX_ABIL_NAME[x]]}),s.dcAb))+bxFld("Or set the DC",bxF(p+".sv.dcFix",s.dcFix||"","number",' placeholder="auto"'))+
+      bxFld("Area",bxSel(p+".sv.area",[["cone","Cone"],["line","Line"],["sphere","Sphere"],["emanation","Emanation"],["cube","Cube"],["one","One creature"],["custom","Write my own"]],s.area))+
+      (s.area==="custom"?"":(s.area!=="one"?bxFld(s.area==="line"?"Length (ft.)":s.area==="sphere"?"Radius (ft.)":"Size (ft.)",bxF(p+".sv.size",s.size,"number")):"")+(s.area==="sphere"||s.area==="one"?bxFld("Within (ft.)",bxF(p+".sv.range",s.range,"number")):""))+"</div>"+
+      (s.area==="custom"?bxFld("Who it affects",bxF(p+".sv.target",s.target,"text",' placeholder="each creature in a 30-foot Emanation originating from the dragon"'),"bx-bld-wide"):"")+
+      '<div class="bx-bld-sub"><span>Damage on a failed save</span>'+bxDmgRows(p+".sv.dmg",s.dmg)+"</div>"+
+      bxFld("On a failed save, also (optional)",bxF(p+".sv.fail",s.fail,"text",' placeholder="e.g. , and the target has the Frightened condition until the end of its next turn"'),"bx-bld-wide")+
+      '<div class="bx-bld-grid">'+bxFld("On a success",bxSel(p+".sv.succ",[["half","Half damage"],["none","Nothing"],["custom","Write my own"]],s.succ))+(s.succ==="custom"?bxFld("Success text",bxF(p+".sv.succText",s.succText),"bx-bld-wide"):"")+"</div>";}
+  else if(e.k==="spell"){var sp=e.sp;
+    h+='<div class="bx-bld-grid">'+bxFld("Spellcasting ability",bxSel(p+".sp.ab",BX_ABILS.map(function(x){return[x,BX_ABIL_NAME[x]]}),sp.ab))+"</div>"+bxChk(p+".sp.noMat",sp.noMat,"Needs no Material components")+bxChk(p+".sp.atk",sp.atk,"Show its spell attack bonus")+
+      ["atWill:At Will","d3:3/Day each","d2:2/Day each","d1:1/Day each"].map(function(x){var k=x.split(":");return bxFld(k[1],bxF(p+".sp."+k[0],sp[k[0]],"text",' placeholder="Spell names, separated by commas"'),"bx-bld-wide")}).join("");}
+  else h+='<textarea data-f="'+p+'.text" rows="3" placeholder="What it does, written like the book.">'+bxEsc(e.text||"")+"</textarea>";
+  return h+'<div class="bx-bld-calc" data-calc="entry:'+p+'"></div></div>';
+}
+function bxSecHtml(sec,label,list,d,hint){
+  var extra=sec==="traits"?'<select data-act="common" aria-label="Add a common trait"><option value="">+ Common trait…</option>'+BX_COMMON_TRAITS.map(function(t,i){return'<option value="'+i+'">'+bxEsc(t[0])+"</option>"}).join("")+"</select>":"";
+  var adds=sec==="traits"?[["text","+ Trait"]]:[["attack","+ Attack"],["save","+ Saving throw effect"]].concat(sec==="actions"?[["spell","+ Spellcasting"],["multi","+ Multiattack"]]:[]).concat([["text","+ Description"]]);
+  return'<section class="bx-bld-sec"><h3>'+label+"</h3>"+(hint?'<p class="bx-bld-hint">'+hint+"</p>":"")+(list||[]).map(function(e,i){return bxEntryHtml(sec,i,e,d,list.length)}).join("")+
+    '<div class="bx-bld-adds">'+adds.map(function(a){return'<button type="button" class="bx-act-btn" data-act="add" data-p="'+sec+'" data-k="'+a[0]+'">'+a[1]+"</button>"}).join("")+extra+"</div></section>";
+}
+function bxBldFormHtml(b){
+  var d=b.draft,idx=bxIndex,types=BX_TYPE_WORDS,sizes=BX_SIZE_WORDS,aligns=BX_ALIGNMENT_ORDER.filter(function(a){return a!=="(none)"}),habs=(idx?idx.habitats:[]).filter(function(h){return h!==BX_NO_HABITAT});
+  var h='<section class="bx-bld-sec"><h3>Start from</h3><div class="bx-bld-start"><input list="bx-bld-names" id="bx-bld-copy" placeholder="Copy an existing creature… (type a name)"><datalist id="bx-bld-names">'+
+    bestiaryData.map(function(m){return'<option value="'+bxEsc(m.name)+'">'}).join("")+'</datalist><button type="button" class="bx-act-btn" data-act="copy">Copy it</button><button type="button" class="bx-act-btn" data-act="blank">Start blank</button></div>'+
+    '<p class="bx-bld-hint">Copying fills every field from that creature. Its attacks and saving throws become editable fields whenever they can be rebuilt word for word; anything else stays as editable text.</p></section>';
+  h+='<section class="bx-bld-sec"><h3>Basics</h3><div class="bx-bld-grid">'+bxFld("Name",bxF("name",d.name,"text",' placeholder="e.g. Ash Wyrm" required'),"bx-bld-wide")+
+    bxFld("Called in its text",bxF("noun",d.noun,"text",' placeholder="'+bxEsc(bxNounOf(Object.assign({},d,{noun:""})))+'"'),"","Used in generated text: “the wyrm makes two Bite attacks.”")+
+    bxFld("Size",bxSel("size",sizes,d.size))+bxFld("Or size (optional)",bxSel("size2",[["","—"]].concat(sizes),d.size2))+bxFld("Type",bxF("type",d.type,"text",' list="bx-bld-types"')+'<datalist id="bx-bld-types">'+types.map(function(t){return'<option value="'+t+'">'}).join("")+"</datalist>")+bxFld("Tags (optional)",bxF("subtype",d.subtype,"text",' placeholder="e.g. Goblinoid"'))+
+    bxFld("Alignment",bxSel("alignment",aligns,d.alignment))+"</div><div class=\"bx-bld-sub\"><span>Habitats</span>"+bxChipSet("habitats",habs,d.habitats)+"</div></section>";
+  h+='<section class="bx-bld-sec"><h3>Challenge Rating</h3><div class="bx-bld-grid">'+bxFld("Challenge Rating",bxSel("cr",BX_CR_LIST,d.cr))+'</div><div class="bx-bld-calc" data-calc="crline"></div><div class="bx-bld-calc bx-bld-suggest" data-calc="suggest"></div></section>';
+  h+='<section class="bx-bld-sec"><h3>Armor Class &amp; Hit Points</h3><div class="bx-bld-grid">'+bxFld("Armor Class",bxF("ac",d.ac,"number"))+bxFld("Armor (optional)",bxF("acNote",d.acNote,"text",' placeholder="e.g. Natural Armor, Plate Armor"'))+
+    bxFld("Hit Dice",bxF("hdCount",d.hdCount,"number",' min="1" max="99"'))+bxFld("Die",bxSel("hdDie",[[0,"By size (d"+(BX_DIE_BY_SIZE[d.size]||8)+")"],[4,"d4"],[6,"d6"],[8,"d8"],[10,"d10"],[12,"d12"],[20,"d20"]],d.hdDie))+'</div><div class="bx-bld-calc" data-calc="hp"></div></section>';
+  h+='<section class="bx-bld-sec"><h3>Speed</h3><div class="bx-bld-grid">'+["walk:Speed","burrow:Burrow","climb:Climb","fly:Fly","swim:Swim"].map(function(x){var k=x.split(":");return bxFld(k[1]+" (ft.)",bxF("speed."+k[0],d.speed[k[0]]||0,"number",' min="0" step="5"'))}).join("")+"</div>"+bxChk("speed.hover",d.speed.hover,"Hovers while flying")+bxFld("Speed notes (optional)",bxF("speed.note",d.speed.note||"","text",' placeholder="e.g. (wolf form only)"'),"bx-bld-wide")+"</section>";
+  h+='<section class="bx-bld-sec"><h3>Ability Scores</h3><div class="bx-bld-abil">'+BX_ABILS.map(function(a){return'<div class="bx-bld-ab"><b>'+a.toUpperCase()+"</b>"+bxF("scores."+a,d.scores[a],"number",' min="1" max="30" aria-label="'+BX_ABIL_NAME[a]+' score"')+'<span class="bx-mono" data-calc="mod:'+a+'"></span>'+
+    '<label class="bx-bld-chk"><input type="checkbox" data-f="saves.'+a+'"'+(d.saves[a]?" checked":"")+'> Save <span class="bx-mono" data-calc="save:'+a+'"></span></label></div>'}).join("")+"</div>"+
+    '<div class="bx-bld-grid">'+bxFld("Initiative",bxSel("initProf",[[0,"Dexterity only"],[1,"Proficient"],[2,"Expertise (double)"]],d.initProf))+'</div><div class="bx-bld-calc" data-calc="init"></div><p class="bx-bld-hint">Saving throws: tick the ones the creature is proficient in (it adds its Proficiency Bonus).</p></section>';
+  h+='<section class="bx-bld-sec"><h3>Skills</h3><div class="bx-bld-skills">'+BX_SKILLS.map(function(s){return'<label class="bx-bld-skill"><span>'+s[0]+'</span><select data-f="skills.'+s[0]+'">'+bxOpt([[0,"—"],[1,"Proficient"],[2,"Expertise"]],d.skills[s[0]]||0)+'</select><span class="bx-mono" data-calc="skill:'+s[0]+'"></span></label>'}).join("")+"</div></section>";
+  h+='<section class="bx-bld-sec"><h3>Damage &amp; Conditions</h3>'+[["resist","Resistances","resistOther"],["immune","Damage immunities","immuneOther"],["vuln","Vulnerabilities","vulnOther"]].map(function(x){return'<div class="bx-bld-sub"><span>'+x[1]+"</span>"+bxChipSet(x[0],BX_DMG_LIST,d[x[0]])+bxF(x[2],d[x[2]],"text",' placeholder="Anything else (optional)" aria-label="'+x[1]+', other"')+"</div>"}).join("")+
+    '<div class="bx-bld-sub"><span>Condition immunities</span>'+bxChipSet("condImm",BX_COND_LIST,d.condImm)+"</div></section>";
+  h+='<section class="bx-bld-sec"><h3>Senses &amp; Languages</h3><div class="bx-bld-grid">'+["blindsight:Blindsight","darkvision:Darkvision","tremorsense:Tremorsense","truesight:Truesight"].map(function(x){var k=x.split(":");return bxFld(k[1]+" (ft.)",bxF("senses."+k[0],d.senses[k[0]]||0,"number",' min="0" step="5"'))}).join("")+"</div>"+bxChk("blindBeyond",d.blindBeyond,"Blind beyond its Blindsight")+
+    '<div class="bx-bld-calc" data-calc="pp"></div><div class="bx-bld-grid">'+bxFld("Languages",bxF("languages",d.languages,"text",' placeholder="e.g. Common, Draconic (blank = None)"'),"bx-bld-wide")+bxFld("Telepathy (ft.)",bxF("telepathy",d.telepathy||0,"number",' min="0" step="5"'))+bxFld("Gear (optional)",bxF("gear",d.gear,"text",' placeholder="e.g. Longsword, Shield"'),"bx-bld-wide")+"</div></section>";
+  h+=bxSecHtml("traits","Traits",d.traits,d,"Always-on abilities such as Magic Resistance or Legendary Resistance.");
+  h+=bxSecHtml("actions","Actions",d.actions,d,"Attacks and saving throw effects work out their numbers from the scores above, so they roll correctly in the Combat Tracker.");
+  h+=bxSecHtml("bonus","Bonus Actions",d.bonus,d);h+=bxSecHtml("reactions","Reactions",d.reactions,d,"Write the trigger and response in the description, e.g. “Trigger: … Response: …”.");
+  h+='<section class="bx-bld-sec"><h3>Legendary Actions</h3>'+bxChk("legendary.on",d.legendary.on,"This creature has Legendary Actions");
+  if(d.legendary.on){h+='<div class="bx-bld-grid">'+bxFld("Uses per round",bxF("legendary.uses",d.legendary.uses,"number",' min="1" max="9"'))+"</div>"+bxSecHtml("legendary.entries","Options",d.legendary.entries,d,"Each option is usually limited: “… can't take this action again until the start of its next turn.”").replace(/^<section class="bx-bld-sec">/,'<div class="bx-bld-nested">').replace(/<\/section>$/,"</div>")}
+  h+="</section>";
+  h+='<section class="bx-bld-sec"><h3>Lair</h3>'+bxChk("lair.on",d.lair.on,"This creature has a lair"+(d.legendary.on?" (adds 1 Legendary Action use in its lair)":""))+(d.lair.on?'<textarea data-f="lair.text" rows="4" placeholder="Lair effects, regional effects…">'+bxEsc(d.lair.text||"")+"</textarea>":"")+"</section>";
+  return h;
+}
+function bxBldRender(){
+  var b=bxState&&bxState.builder,box=document.getElementById("bx-bld");if(!b||!box)return;
+  var formScroll=(document.getElementById("bx-bld-form")||{}).scrollTop||0,cloud=bxCloudOn();
+  box.innerHTML='<div class="bx-bld-head"><h2>'+(b.id?"Edit creature":"Create a creature")+'</h2><div class="bx-bld-tabs" role="tablist"><button type="button" class="bx-act-btn" data-act="tab" data-v="form" aria-pressed="'+(b.tab==="form")+'">Form</button><button type="button" class="bx-act-btn" data-act="tab" data-v="preview" aria-pressed="'+(b.tab==="preview")+'">Preview</button></div>'+
+    '<button type="button" class="bx-close-btn" data-act="close">'+(b.confirm==="close"?"Discard changes?":"Close ✕")+"</button></div>"+
+    '<div class="bx-bld-body bx-tab-'+b.tab+'"><div class="bx-bld-form" id="bx-bld-form">'+bxBldFormHtml(b)+'</div><aside class="bx-bld-preview" id="bx-bld-preview" aria-label="Preview"></aside></div>'+
+    '<div class="bx-bld-foot"><button type="button" class="bx-bld-save" data-act="save"'+(b.busy?" disabled":"")+">"+(b.busy?"Saving…":b.id?"Save changes":"Save creature")+'</button><span class="bx-bld-msg" id="bx-bld-msg" role="status">'+bxEsc(b.msg||"")+"</span>"+
+    '<span class="bx-bld-where">'+(cloud?(bxCustomCloudErr&&bxIsMissingTable(bxCustomCloudErr)?"⚠ Account storage isn't set up yet (SQL #21)":"Saves to your account"):"Saves in this browser · sign in to keep creatures in your account")+"</span></div>";
+  var f=document.getElementById("bx-bld-form");f&&(f.scrollTop=formScroll);bxBldRefresh();
+}
+function bxPathGet(o,p){return p.split(".").reduce(function(a,k){return a==null?a:a[k]},o)}
+function bxPathSet(o,p,v){var ks=p.split("."),last=ks.pop(),t=ks.reduce(function(a,k){return a[k]},o);t[last]=v}
+function bxBldRefresh(){
+  var b=bxState&&bxState.builder;if(!b)return;var d=b.draft,rec=bxDraftToRecord(d,b.id||"preview"),pb=rec.proficiency_bonus,box=document.getElementById("bx-bld");if(!box)return;
+  var m={};BX_ABILS.forEach(function(a){m[a]=bxMd(d.scores[a])});
+  box.querySelectorAll("[data-calc]").forEach(function(el){var k=el.getAttribute("data-calc"),v="";
+    if(k==="crline")v="Proficiency Bonus <b>+"+pb+"</b> · <b>"+Number(rec.xp).toLocaleString()+"</b> XP";
+    else if(k==="suggest"){var s=bxSuggestCr(rec);v=s?"The DMG’s stats-by-Challenge-Rating table puts these numbers near <b>Challenge Rating "+s.cr+"</b> (defense ≈ "+s.def+(s.off?", offense ≈ "+s.off+" from about "+s.dpr+" damage a round":"; add an attack to estimate offense")+"). It’s a guide only.":""}
+    else if(k==="hp")v="Hit Points <b>"+rec.hp+"</b> ("+rec.hp_dice+") — the average; the Combat Tracker can roll it instead.";
+    else if(k==="init")v="Initiative <b>"+bxSg(bxInt(rec.initiative))+"</b>";
+    else if(k==="pp")v="Senses: <b>"+bxEsc(rec.senses)+"</b>";
+    else if(k.indexOf("mod:")===0)v=bxSg(m[k.slice(4)]);
+    else if(k.indexOf("save:")===0)v=bxSg(bxInt(rec.abilities.save[k.slice(5)]));
+    else if(k.indexOf("skill:")===0){var s2=BX_SKILLS.find(function(x){return x[0]===k.slice(6)});v=d.skills[s2[0]]?bxSg(m[s2[1]]+pb*bxInt(d.skills[s2[0]])):""}
+    else if(k.indexOf("entry:")===0){var e=bxPathGet(d,k.slice(6));v=e?"→ "+bxEsc(bxEntryCalc(e,d).summary):""}
+    el.innerHTML=v});
+  var pv=document.getElementById("bx-bld-preview");if(pv)pv.innerHTML='<h2 class="bx-bld-pv-name">'+bxEsc(rec.name)+"</h2>"+bxRenderStatBody(rec,!0);
+  pv&&bxWireGloss(pv);
+}
+function bxBldWire(){
+  var o=document.getElementById("bx-bld-overlay");if(!o||o._bxWired)return;o._bxWired=1;
+  var timer=null;
+  function onField(t,structural){var b=bxState&&bxState.builder;if(!b)return;var p=t.getAttribute("data-f"),v;
+    if(t.type==="checkbox")v=t.checked;else if(t.type==="number"||/^(hdDie|initProf|skills\.)|\.d$|\.n$/.test(p))v=t.value===""?0:Number(t.value);else v=t.value;
+    if(/^skills\./.test(p)){var sk=p.slice(7);v?b.draft.skills[sk]=v:delete b.draft.skills[sk]}else if(/^saves\./.test(p)){v?b.draft.saves[p.slice(6)]=!0:delete b.draft.saves[p.slice(6)]}else bxPathSet(b.draft,p,v);
+    b.dirty=!0;b.confirm="";b.msg="";
+    if(structural)bxBldRender();else{clearTimeout(timer);timer=setTimeout(bxBldRefresh,120)}}
+  o.addEventListener("input",function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("data-f")&&t.tagName!=="SELECT"&&t.type!=="checkbox")onField(t,!1)});
+  o.addEventListener("change",function(e){var t=e.target;if(!t.getAttribute)return;
+    if(t.getAttribute("data-f")){var p=t.getAttribute("data-f"),structural=/(\.k|\.use|\.mode|\.area|\.succ|^legendary\.on|^lair\.on|^size)$/.test(p);if(t.tagName==="SELECT"||t.type==="checkbox")onField(t,structural);return}
+    if(t.getAttribute("data-act")==="common"&&t.value!==""){var b=bxState.builder,c=BX_COMMON_TRAITS[+t.value],noun=bxNounOf(b.draft);
+      b.draft.traits.push({k:"text",name:c[0],use:c[1],useText:"",text:c[2].replace(/\{N\}/g,bxCap(noun)).replace(/\{n\}/g,noun)});b.dirty=!0;bxBldRender()}});
+  o.addEventListener("click",async function(e){var btn=e.target.closest("[data-act],[data-chip]");if(!btn||btn.tagName==="SELECT")return;var b=bxState&&bxState.builder;if(!b)return;
+    if(btn.hasAttribute("data-chip")){var path=btn.getAttribute("data-chip"),v=btn.getAttribute("data-v"),arr=bxPathGet(b.draft,path),i=arr.indexOf(v);
+      if(i>=0)arr.splice(i,1);else{arr.push(v);["resist","immune","vuln"].indexOf(path)>=0&&["resist","immune","vuln"].forEach(function(k){if(k!==path){var j=b.draft[k].indexOf(v);j>=0&&b.draft[k].splice(j,1)}})}
+      b.dirty=!0;b.confirm="";if(["resist","immune","vuln"].indexOf(path)>=0)o.querySelectorAll('[data-chip="resist"],[data-chip="immune"],[data-chip="vuln"]').forEach(function(c){c.setAttribute("aria-pressed",b.draft[c.getAttribute("data-chip")].indexOf(c.getAttribute("data-v"))>=0?"true":"false")});else btn.setAttribute("aria-pressed",i>=0?"false":"true");bxBldRefresh();return}
+    var act=btn.getAttribute("data-act"),p=btn.getAttribute("data-p"),idx=+btn.getAttribute("data-i");
+    if(act==="close"){if(b.dirty&&b.confirm!=="close"){b.confirm="close";bxBldRender();return}bxBldClose();return}
+    if(act==="tab"){b.tab=btn.getAttribute("data-v");bxBldRender();return}
+    if(act==="blank"){if(b.dirty&&b.confirm!=="blank"){b.confirm="blank";b.msg="Tap “Start blank” again to clear the form.";bxBldRender();return}b.draft=bxBlankDraft();b.dirty=!1;b.confirm="";b.msg="";bxBldRender();return}
+    if(act==="copy"){var nm=(document.getElementById("bx-bld-copy")||{}).value||"",src=bestiaryData.find(function(m){return m.name.toLowerCase()===nm.trim().toLowerCase()});
+      if(!src){b.msg="Pick a creature name from the list first.";bxBldRender();return}
+      var c=src.custom&&bxCustom.find(function(x){return"custom-"+x.id===src.slug});b.draft=c?bxClone(c.draft):bxDraftFromRecord(src);b.draft.name=src.name+" (copy)";b.dirty=!0;b.msg="Copied "+src.name+". Rename it, then change whatever you like.";bxBldRender();return}
+    if(act==="add"){var list=bxPathGet(b.draft,p);list.push(bxNewEntry(btn.getAttribute("data-k"),b.draft));b.dirty=!0;bxBldRender();return}
+    if(act==="rm"||act==="up"||act==="down"){var L=bxPathGet(b.draft,p);if(act==="rm")L.splice(idx,1);else{var j=act==="up"?idx-1:idx+1;if(j<0||j>=L.length)return;var t=L[idx];L[idx]=L[j];L[j]=t}b.dirty=!0;bxBldRender();return}
+    if(act==="adddmg"){bxPathGet(b.draft,p).push({n:1,d:6,t:"Fire"});b.dirty=!0;bxBldRender();return}
+    if(act==="rmdmg"){bxPathGet(b.draft,p).splice(idx,1);b.dirty=!0;bxBldRender();return}
+    if(act==="save"){if(!String(b.draft.name||"").trim()){b.msg="Give the creature a name first.";bxBldRender();return}
+      b.busy=!0;b.msg="";bxBldRender();var id=b.id||bxNewCustomId(),item={id:id,draft:bxClone(b.draft),record:bxDraftToRecord(b.draft,id),updated:new Date().toISOString()};
+      var err=await bxCustomPut(item);b.busy=!1;if(err){b.msg=err;bxBldRender();return}
+      bxBldClose();bxRenderGrid();bxOpenDetail("custom-"+id);return}
+  });
+}
+
+function bxImportBanner(){var n=0;try{n=bxCloudOn()?bxCustomLocal().length:0}catch(e){}return n?'<div class="bx-import"><span>'+n+" creature"+(n===1?"":"s")+' you made while signed out '+(n===1?"is":"are")+' only in this browser.</span><button type="button" class="bx-act-btn" id="bx-import-btn">Move to my account</button><span class="bx-tray-note" id="bx-import-note" role="status"></span></div>':""}
+
 
 /* ---------- "Pick from Beastiary" modal (Encounter Library + live Combat Tracker) ---------- */
 function bestiaryTypeOptions(){return bestiaryData?Array.from(new Set(bestiaryData.map(m=>m.base_type))).sort():[]}
@@ -6367,6 +6992,113 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
 /* DM Settings → Sections lists the Combat tab in its new order */
 function dmSectionsTableHtml(){const lab=k=>(DM_HIDEABLE_SECTIONS.find(x=>x[0]===k)||[k,k])[1],cols=[["Combat tab",["combatTracker","rollLog","playerEffects","playersInCombat","diceRoller"]],["Campaign tab",["partyStatus","notes","diceRoller","rollLog"]],["Loot &amp; Shops tab",["lootGive","lootShops","lootRandom","lootPools","lootLibrary","lootLog"]],["Prep tab",["invitePlayers","manualPlayers","encounterLibrary","npcTracker","enemyTracker","generators"]]],cell=k=>`<div class="dm-sec-cell"><label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" class="check" data-dm-section-visible="${k}" ${isDmSectionHidden(k)?"":"checked"}>${escapeHtml(lab(k))}${"diceRoller"===k||"rollLog"===k?'<span class="small-label">*</span>':""}</label></div>`;return`<div class="dm-sec-table dm-sec-4">${cols.map(c=>`<div class="dm-sec-col"><div class="dm-sec-head">${c[0]}</div>${c[1].map(cell).join("")}</div>`).join("")}</div><p class="small-label" style="margin:6px 0 0;">* Shows on both the Combat and Campaign tabs — one checkbox controls both.</p>`}
 try{const t=DM_WELCOME_TOUR_SLIDES.find(x=>"Combat tab"===x.title);t&&(t.body="The Combat Tracker comes first. Start Initiative pulls in every active player, rolls the monsters and puts \u201cRoll for Initiative!\u201d on your players' screens. The turn bar stays at the top while you scroll, and Next Turn walks the order (recharges roll themselves). The side column \u2014 below the tracker on phones \u2014 keeps the Live Roll Log, Player Buffs & Debuffs and Players in Combat in view. Loot, Combat Passed / Failed and Clear Encounter wait at the bottom for the end of the fight.")}catch(e){}
+
+/* ===== tabs16 (v509): every DM tab laid out by use — main column + side column on desktop, priority order + Jump-to bar on phones ===== */
+/* main/side = desktop columns; order = one-column order (phones, tablets) */
+const DM_TAB_LAYOUT={
+ combat:{main:["combatTracker"],side:["rollLog","playerEffects","playersInCombat","diceRoller"],order:["combatTracker","rollLog","playerEffects","playersInCombat","diceRoller"]},
+ campaign:{main:["partyStatus","notes"],side:["rollLog","diceRoller"],order:["partyStatus","notes","rollLog","diceRoller"]},
+ loot:{main:["lootGive","lootRandom","lootShops","lootPools","lootLog"],side:["lootLibrary"],order:["lootGive","lootRandom","lootShops","lootLibrary","lootPools","lootLog"],wideSide:1},
+ prep:{main:["encounterLibrary","npcTracker","enemyTracker"],side:["generators","invitePlayers","manualPlayers"],order:["encounterLibrary","npcTracker","enemyTracker","generators","invitePlayers","manualPlayers"]}};
+const DM_TAB_NAMES={combatTracker:"Tracker",rollLog:"Roll Log",playerEffects:"Buffs & Debuffs",playersInCombat:"Party",diceRoller:"Dice",partyStatus:"Party Status",notes:"Notes",lootGive:"Party Loot",lootRandom:"Random Loot",lootShops:"Shops",lootLibrary:"Item Library",lootPools:"Loot Pools",lootLog:"Loot Given",encounterLibrary:"Encounters",npcTracker:"NPCs",enemyTracker:"Enemies",generators:"Generators",invitePlayers:"Invite",manualPlayers:"Paper Players"};
+/* a campaign with nobody in it yet: the setup cards come first on Prep */
+function dmTabNoPlayers(){try{const cd=campaignDetailData;return!(cd.members||[]).some(m=>m.character_id)&&!mpRows().length}catch(e){return!1}}
+function cmbLayout(){const app=document.getElementById("app");if(!app)return;const act=app.querySelector("[data-dm-campaign-tab].active");if(!act)return;const tab=act.getAttribute("data-dm-campaign-tab"),L0=DM_TAB_LAYOUT[tab];if(!L0)return;
+ let L=L0;if("prep"===tab&&dmTabNoPlayers())L={main:["invitePlayers","manualPlayers","encounterLibrary","npcTracker","enemyTracker"],side:["generators"],order:["invitePlayers","manualPlayers","encounterLibrary","npcTracker","enemyTracker","generators"]};
+ const get=k=>app.querySelector(`:scope > .card[data-dm-card="${k}"]`),all=L.order.map(get).filter(Boolean);if(!all.length)return;
+ const first=[...app.children].find(c=>all.includes(c)),lay=document.createElement("div"),main=document.createElement("div"),side=document.createElement("div");lay.className="cmb-layout dm-tab-"+tab+(L.wideSide?" wide-side":"");main.className="cmb-main";side.className="cmb-side";app.insertBefore(lay,first);
+ L.main.map(get).filter(Boolean).forEach(c=>main.appendChild(c));L.side.map(get).filter(Boolean).forEach(c=>side.appendChild(c));
+ /* anything not in the plan (new cards later) goes to the main column */
+ [...app.children].filter(c=>c.matches&&c.matches(".card[data-dm-card]")&&c.parentElement===app&&lay.compareDocumentPosition(c)&Node.DOCUMENT_POSITION_FOLLOWING&&!/^(masthead)$/.test(c.className)).forEach(c=>{const k=c.getAttribute("data-dm-card");L.order.includes(k)||main.appendChild(c)});
+ lay.appendChild(main);side.childNodes.length&&main.childNodes.length&&(lay.appendChild(side),lay.classList.add("two"));side.childNodes.length&&!lay.contains(side)&&[...side.childNodes].forEach(c=>main.appendChild(c));
+ L.order.forEach((k,i)=>{const c=main.querySelector(`:scope>.card[data-dm-card="${k}"]`)||side.querySelector(`:scope>.card[data-dm-card="${k}"]`);c&&(c.style.order=i)});
+ if(all.length>1){const j=document.createElement("div");j.className="cmb-jump"+(lay.classList.contains("two")?" has-two":"");j.innerHTML='<span class="small-label" style="margin:0;">Jump to:</span>'+all.slice().sort((a,b)=>L.order.indexOf(a.dataset.dmCard)-L.order.indexOf(b.dataset.dmCard)).map(c=>`<button type="button" class="ghost small" data-cmb-jump="${c.dataset.dmCard}">${DM_TAB_NAMES[c.dataset.dmCard]||c.dataset.dmCard}</button>`).join("");lay.before(j)}
+ try{"combat"===tab?cmbTracker(get("combatTracker")||lay.querySelector('[data-dm-card="combatTracker"]')||document.createElement("div")):"campaign"===tab?dmCampaignTidy():0}catch(e){console.warn(e)}
+ dmSingleFill()}
+/* a single entry on a two-per-line card fills the row */
+function dmSingleFill(){["partyStatus","notes","encounterLibrary","manualPlayers"].forEach(k=>{const b=document.querySelector(`.card[data-dm-card="${k}"] .card-body`);if(!b)return;const it=[...b.children].filter(c=>c.classList.contains("item-box")&&!/Party Total/.test(c.textContent));1===it.length&&(it[0].style.gridColumn="1 / -1")})}
+/* Campaign: Party Total on the toolbar line; rarely used row buttons behind "More" */
+window._psMoreOpen=window._psMoreOpen||new Set;
+function dmCampaignTidy(){const body=document.querySelector('.card[data-dm-card="partyStatus"] .card-body');if(!body||body.dataset.tidy)return;body.dataset.tidy="1";
+ const tb=[...body.children].find(c=>c.classList.contains("toolbar")),tot=[...body.children].find(c=>c.classList.contains("item-box")&&/Party Total/.test(c.textContent));
+ if(tot){tot.classList.remove("item-box");tot.classList.add("ps-total");tb?tb.appendChild(tot):body.prepend(tot)}
+ body.querySelectorAll(".item-box.campaign-row").forEach(row=>{const btns=[...row.querySelectorAll("button")].filter(b=>b.matches("[data-export-ai-player],[data-remove-member]")||/^\s*Mark (In)?[Aa]ctive\s*$/.test(b.textContent));if(btns.length<2)return;const par=btns[0].parentElement,key=(row.querySelector("[data-view-sheet-player],[data-grant-levelup],[data-mp-lvl],[data-value]")||{}).getAttribute?.("data-value")||row.querySelector("strong")?.textContent||"",d=document.createElement("details");d.className="ps-more";d.innerHTML='<summary class="ghost small">⋯ More</summary><div class="ps-more-menu"></div>';const menu=d.querySelector(".ps-more-menu");btns.forEach(b=>menu.appendChild(b));par.appendChild(d);/* a two-click button that's armed stays visible */btns.some(b=>/again/i.test(b.textContent))&&(d.open=!0);window._psMoreOpen.has(key)&&(d.open=!0);d.addEventListener("toggle",()=>{d.open?window._psMoreOpen.add(key):window._psMoreOpen.delete(key)})})}
+/* DM Settings → Sections lists each tab in its new order */
+function dmSectionsTableHtml(){const lab=k=>(DM_HIDEABLE_SECTIONS.find(x=>x[0]===k)||[k,k])[1],cols=[["Combat tab",DM_TAB_LAYOUT.combat.order],["Campaign tab",DM_TAB_LAYOUT.campaign.order],["Loot &amp; Shops tab",DM_TAB_LAYOUT.loot.order],["Prep tab",DM_TAB_LAYOUT.prep.order]],cell=k=>`<div class="dm-sec-cell"><label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" class="check" data-dm-section-visible="${k}" ${isDmSectionHidden(k)?"":"checked"}>${escapeHtml(lab(k))}${"diceRoller"===k||"rollLog"===k?'<span class="small-label">*</span>':""}</label></div>`;return`<div class="dm-sec-table dm-sec-4">${cols.map(c=>`<div class="dm-sec-col"><div class="dm-sec-head">${c[0]}</div>${c[1].map(cell).join("")}</div>`).join("")}</div><p class="small-label" style="margin:6px 0 0;">* Shows on both the Combat and Campaign tabs — one checkbox controls both.</p>`}
+try{const T=DM_WELCOME_TOUR_SLIDES,set=(t,b)=>{const s=T.find(x=>x.title===t);s&&(s.body=b)};
+ set("Campaign tab","Party Status comes first — everyone's HP, AC, slots and coins, the Party Total, and your level-up, rest, sheet and Quick Notes buttons (AI Export, Mark Inactive and Remove are under ⋯ More). Campaign Notes follow; the Live Roll Log and Dice Roller sit beside them on a wide screen. Print / PDF and Export for AI cover the whole campaign.");
+ set("Loot & Shops tab","Party Loot is the pile of what the party found; give each item to a player and it lands on their sheet. Under it: Random Loot (DMG tables or your pools), Shops (sell to and buy from players — gold comes off their sheet), Loot Pools and the Loot Given log. On a wide screen the Item Library stays beside them, so + Add, + Shop and + Pool are always in reach.");
+ set("Prep tab","The Encounter Library (with phases) comes first, then NPCs and enemies who got away. Quick Generators, Invite Players and Pencil and Paper setup sit beside them on a wide screen — or first, while the campaign has no players yet.")}catch(e){}
+(function(){const c=document.createElement("style");c.textContent=[
+ /* one column: cards follow the priority order */
+ ".cmb-layout,.cmb-layout.two{display:flex;flex-direction:column}.cmb-layout>.cmb-main,.cmb-layout>.cmb-side{display:contents}",
+ "@media (min-width:1100px){#app.dm-wide .cmb-layout.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,32%);gap:14px;align-items:start}#app.dm-wide .cmb-layout.two.wide-side{grid-template-columns:minmax(0,1fr) minmax(440px,40%)}#app.dm-wide .cmb-layout.two>.cmb-main,#app.dm-wide .cmb-layout.two>.cmb-side{display:block}#app.dm-wide .cmb-jump.has-two{display:none}}",
+ "#app.dm-wide .cmb-side .card.open[data-dm-card] .card-body,.cmb-side .card.open .card-body{grid-template-columns:1fr!important}","@media (min-width:1100px){#app.dm-wide .cmb-layout.two.dm-tab-campaign{grid-template-columns:minmax(0,1fr) minmax(320px,25%)}}",
+ ".ps-total{margin-left:auto;font-size:13px}.ps-total strong{font-size:14px}",
+ "details.ps-more{display:inline-block;position:relative}details.ps-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-size:13px;color:var(--ink)}details.ps-more>summary::-webkit-details-marker{display:none}details.ps-more[open]>summary{border-color:var(--brass)}.ps-more-menu{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.ps-more-menu>button{margin:0}",
+ "@media (max-width:640px){.ps-total{margin-left:0;flex-basis:100%}}"
+].join("\n");document.head.appendChild(c)})();
+
+/* v518 scroll guard: while a pop-up is open, scrolling only moves the pop-up, never the page behind it.
+   A pop-up = any position:fixed element under the pointer. Full-screen pop-ups (backdrops) also pass the
+   wheel on to their main scroll area, so scrolling over the dimmed backdrop still scrolls the open window. */
+(function(){
+  if(window.__ccScrollGuard)return;window.__ccScrollGuard=1;
+  var de=document.documentElement,cache=new WeakMap(),touchX=0,touchY=0;
+  function fixedRoot(el){
+    for(var e=el&&el.nodeType===1?el:el&&el.parentElement;e&&e!==document.body&&e!==de;e=e.parentElement){
+      if(getComputedStyle(e).position==="fixed")return e}
+    return null}
+  function isFull(r){var b=r.getBoundingClientRect();return b.width>=innerWidth*.9&&b.height>=innerHeight*.9}
+  function canScroll(e,axis){var cs=getComputedStyle(e),o=axis==="y"?cs.overflowY:cs.overflowX;
+    if(o!=="auto"&&o!=="scroll"&&o!=="overlay")return!1;
+    return axis==="y"?e.scrollHeight>e.clientHeight+1:e.scrollWidth>e.clientWidth+1}
+  function room(e,axis,d){if(axis==="y")return d<0?e.scrollTop>0:e.scrollTop+e.clientHeight<e.scrollHeight-1;
+    return d<0?e.scrollLeft>0:e.scrollLeft+e.clientWidth<e.scrollWidth-1}
+  /* walk from the target up to the pop-up: 0 = something there can still scroll, 1 = inside a scroll area that is at its end, 2 = not inside any scroll area */
+  function check(t,root,axis,d){var inScroller=!1;
+    for(var e=t.nodeType===1?t:t.parentElement;e;e=e.parentElement){
+      if(canScroll(e,axis)){inScroller=!0;if(room(e,axis,d))return 0}
+      if(e===root)break}
+    return inScroller?1:2}
+  function mainScroller(root){var c=cache.get(root);
+    if(c&&c.isConnected&&root.contains(c)&&canScroll(c,"y"))return c;
+    var best=null,area=0,list=[root].concat([].slice.call(root.querySelectorAll("*")));
+    for(var i=0;i<list.length;i++){var e=list[i];if(e.clientHeight<40||!canScroll(e,"y"))continue;
+      var a=e.clientHeight*e.clientWidth;if(a>area){area=a;best=e}}
+    best&&cache.set(root,best);return best}
+  document.addEventListener("wheel",function(ev){
+    if(ev.ctrlKey||ev.defaultPrevented)return;
+    var root=fixedRoot(ev.target);if(!root)return;
+    var full=isFull(root),ax=Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?"x":"y",d=ax==="y"?ev.deltaY:ev.deltaX;if(!d)return;
+    var r=check(ev.target,root,ax,d);if(r===0)return;
+    if(!full&&r===2)return; /* small floating buttons/notes: let the page scroll as normal */
+    ev.preventDefault();
+    if(full&&r===2&&ax==="y"){var m=mainScroller(root);if(m){var px=ev.deltaMode===1?d*16:ev.deltaMode===2?d*m.clientHeight:d;m.scrollTop+=px}}
+  },{passive:!1,capture:!0});
+  document.addEventListener("touchstart",function(ev){var t=ev.touches[0];if(t){touchX=t.clientX;touchY=t.clientY}},{passive:!0,capture:!0});
+  document.addEventListener("touchmove",function(ev){
+    if(ev.touches.length!==1)return;
+    var root=fixedRoot(ev.target);if(!root)return;
+    var t=ev.touches[0],dx=touchX-t.clientX,dy=touchY-t.clientY;touchX=t.clientX;touchY=t.clientY;
+    var ax=Math.abs(dx)>Math.abs(dy)?"x":"y",d=ax==="y"?dy:dx;if(!d)return;
+    var r=check(ev.target,root,ax,d);if(r===0)return;
+    if(!isFull(root)&&r===2)return;
+    ev.cancelable&&ev.preventDefault();
+  },{passive:!1,capture:!0});
+  /* keys (Space, arrows, Page Up/Down) with nothing focused would scroll the page behind a full-screen pop-up */
+  var KEYS={" ":1,ArrowUp:-40,ArrowDown:40,PageUp:-1,PageDown:1,Home:0,End:0};
+  document.addEventListener("keydown",function(ev){
+    if(!(ev.key in KEYS)||ev.defaultPrevented||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+    var a=document.activeElement;if(a&&a!==document.body&&a!==de)return;
+    var hit=document.elementFromPoint(innerWidth/2,innerHeight/2),root=hit&&fixedRoot(hit);if(!root||!isFull(root))return;
+    ev.preventDefault();var m=mainScroller(root);if(!m)return;
+    var k=ev.key,page=m.clientHeight*.85;
+    if(k==="Home")m.scrollTop=0;else if(k==="End")m.scrollTop=m.scrollHeight;
+    else if(k===" "||k==="PageUp"||k==="PageDown")m.scrollTop+=(k==="PageUp"||ev.shiftKey?-1:1)*page;
+    else m.scrollTop+=KEYS[k];
+  },!0);
+})();
 
 </script>
 </body>
